@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Permafrost logo v5 directions</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(../../web/fonts/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:"IBM Plex Mono";src:url(../../web/fonts/PlexMono.woff2) format("woff2")}
+body{margin:0;width:2000px;background:#F2F4F7;font-family:"Schibsted Grotesk";color:#14181D}
+h1{font-weight:500;font-size:30px;letter-spacing:-.03em;margin:0;padding:44px 48px 6px}
+p.s{margin:0 48px 28px;color:#69717A;font:13px "IBM Plex Mono"}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 48px 48px}
+.c{background:#FBFCFD;border:1px solid #E1E5EA;border-radius:20px;padding:28px;box-shadow:0 30px 60px -40px rgba(20,30,45,.25)}
+.c h2{font:500 13px "IBM Plex Mono";color:#3B434C;margin:0 0 18px}
+.top{display:flex;gap:22px;align-items:center}
+.top>svg{width:180px;height:180px;flex:none}
+.mono{display:grid;gap:12px}
+.mono div{width:76px;height:76px;border-radius:14px;display:grid;place-items:center}
+.mono svg{width:56px;height:56px}
+.lock{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;letter-spacing:-.025em;margin:18px 0}
+.lock svg{width:30px;height:30px}
+.sizes{display:flex;align-items:end;gap:18px;border-top:1px solid #E1E5EA;padding-top:18px}
+.sizes span{font:11px "IBM Plex Mono";color:#8A929C;display:block;margin-top:6px;text-align:center}
+canvas{image-rendering:pixelated;width:64px;height:64px;border-radius:4px}
+.score{font:12px/1.5 "IBM Plex Mono";color:#3B434C;margin-top:14px;white-space:pre-line}
+.pick{outline:2px solid #3D9BE0;outline-offset:6px}
+</style></head><body>
+<h1>Permafrost mark v5: five new directions + v4 A</h1>
+<p class="s">ink tile + white facets + one ice-blue accent | mono ink | mono white | 32 / 16 px | 16 px zoomed 4x (real pixels)</p>
+<div class="row" id="row"></div>
+<script type="module">
+import { DIRECTIONS, svg } from "./marks-v5.js";
+const SCORES = window.SCORES || {};
+const PICK = new URLSearchParams(location.search).get("pick");
+const row = document.getElementById("row");
+row.innerHTML = DIRECTIONS.map((d) => {
+  const c = svg(d.fn("color")), ink = svg(d.fn("ink")), wh = svg(d.fn("white"));
+  return `<div class="c ${d.id === PICK ? "pick" : ""}"><h2>${d.name}</h2><div class="top">${c}<div class="mono"><div style="background:#fff;border:1px solid #E1E5EA">${ink}</div><div style="background:#14181D">${wh}</div></div></div>
+  <div class="lock">${c}<span>Permafrost</span></div>
+  <div class="sizes"><div>${c.replace("<svg", '<svg width="32" height="32"')}<span>32</span></div><div>${c.replace("<svg", '<svg width="16" height="16"')}<span>16</span></div><div><canvas width="16" height="16" data-src="${encodeURIComponent(c)}"></canvas><span>16 x4</span></div><div><canvas width="16" height="16" data-src="${encodeURIComponent(ink)}" style="background:#fff"></canvas><span>16 ink</span></div></div>
+  <div class="score" id="sc-${d.id}"></div></div>`;
+}).join("");
+for (const cv of document.querySelectorAll("canvas")) {
+  const img = new Image();
+  img.onload = () => cv.getContext("2d").drawImage(img, 0, 0, 16, 16);
+  img.src = "data:image/svg+xml;charset=utf-8," + cv.dataset.src;
+}
+fetch("./scores-v5.json").then((r) => r.ok ? r.json() : {}).then((s) => { for (const [k, v] of Object.entries(s)) { const el = document.getElementById("sc-" + k); if (el) el.textContent = v; } }).catch(() => {});
+</script></body></html>

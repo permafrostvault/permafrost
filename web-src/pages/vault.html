@@ -1,0 +1,122 @@
+<section class="page-head" aria-labelledby="h-vault">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <h1 id="h-vault">Open a <em class="nw">vault.</em></h1>
+      <p class="lede">Your seed is made in this tab and stays in this tab. No request this page sends carries it, and nothing is written to storage. Gas comes from your wallet or from the fork relayer.</p>
+      <p class="fork-label"><span class="pill fork">local fork</span> Runs on a local fork of Robinhood Chain mainnet. Mainnet opens at deploy.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/tiles-640.webp" width="640" height="640" alt="A stack of porcelain key tiles; the top one lifts away while the next one glows at its edge" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section aria-label="Vault app">
+  <div class="wrap app">
+    <aside class="rail" aria-label="Progress">
+      <ol id="rail">
+        <li data-s="start" class="on"><span class="n">01</span>Seed</li>
+        <li data-s="words"><span class="n">02</span>Write down</li>
+        <li data-s="vault"><span class="n">03</span>Freeze funds</li>
+        <li data-s="withdraw"><span class="n">04</span>Withdraw</li>
+        <li data-s="rotate"><span class="n">05</span>Rotate</li>
+      </ol>
+      <div class="facts">
+        <div>seed in memory: <b id="f-seed">none</b></div>
+        <div>gas from: <b id="f-gas">fork relayer</b></div>
+        <div>network: <b>local fork, 4663</b></div>
+      </div>
+    </aside>
+
+    <div>
+      <ol class="vs" id="vs" hidden aria-label="What has happened to this vault so far" style="--vs:0">
+        <li class="now"><i></i><b>Seed shown</b><small>24 words on screen, kept in page memory</small></li>
+        <li><i></i><b>Frozen</b><small>vault created on the fork</small></li>
+        <li><i></i><b>Deposit landed</b><small>balance read from the fork</small></li>
+        <li><i></i><b>Withdraw verified</b><small>the contract accepted the signature</small></li>
+      </ol>
+<div class="card" id="c-start">
+        <h2>Start with a seed</h2>
+        <p>32 random bytes from your browser's crypto.getRandomValues, shown once as 24 words. Every one-time key of your vault comes from it.</p>
+        <div class="row">
+          <button class="btn btn-frost" type="button" id="b-new">Create a new seed</button>
+          <button class="btn" type="button" id="b-restore">Restore from words or file</button>
+        </div>
+        <div id="restore" hidden>
+          <div class="field"><label for="i-words">24 words</label><textarea id="i-words" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>
+          <div class="row"><button class="btn" type="button" id="b-restore-go">Restore from words</button></div>
+          <div class="field"><label for="i-file">Encrypted seed file (.json)</label><input id="i-file" type="file" accept="application/json,.json"></div>
+          <div class="field"><label for="i-filepw">File password</label><input id="i-filepw" type="password" autocomplete="off"></div>
+          <div class="row"><button class="btn" type="button" id="b-file-go">Open file</button></div>
+        </div>
+        <div class="row" style="margin-top:22px">
+          <span class="muted" style="font-size:14px">Gas for vault actions:</span>
+          <div class="seg" role="group" aria-label="Who pays gas">
+            <button type="button" id="g-relay" aria-pressed="true">Relay via server (fork)</button>
+            <button type="button" id="g-wallet" aria-pressed="false">My wallet</button>
+          </div>
+        </div>
+        <p class="note">The relayer and your wallet only submit transactions. Neither can move vault funds: only a signature from your seed can.</p>
+      </div>
+
+      <div class="card" id="c-words" hidden>
+        <h2>Write these 24 words down</h2>
+        <p>On paper, in order. They are shown once. Anyone with these words can sign for the vault; without them, nobody can, including us.</p>
+        <ol class="words" id="words"></ol>
+        <p class="mono muted">fingerprint <span id="w-fp"></span><span class="sep">/</span>vault address <span id="w-addr"></span></p>
+        <h3 style="margin-top:22px">Check three words</h3>
+        <div class="grid3" id="w-check"></div>
+        <div class="row"><button class="btn btn-frost" type="button" id="b-confirm">Confirm and continue</button></div>
+        <details style="margin-top:22px">
+          <summary class="muted" style="cursor:pointer">Optional: save an encrypted copy (AES-256-GCM, PBKDF2 600,000 rounds)</summary>
+          <div class="field"><label for="i-pw">Password, 10+ characters</label><input id="i-pw" type="password" autocomplete="new-password"></div>
+          <div class="row"><button class="btn" type="button" id="b-export">Download encrypted file</button></div>
+          <p class="note">The file is made in this tab and saved by your browser. It is never uploaded.</p>
+        </details>
+      </div>
+
+      <div class="card" id="c-vault" hidden>
+        <h2>Your vault</h2>
+        <p class="mono" id="v-addr" style="word-break:break-all;color:var(--frost)"></p>
+        <div class="vstate">
+          <div><div class="lbl">state</div><div class="v" id="v-state">-</div></div>
+          <div><div class="lbl">nonce (keys used)</div><div class="v" id="v-nonce">-</div></div>
+          <div><div class="lbl">current pkHash</div><div class="v" id="v-pk">-</div></div>
+        </div>
+        <table class="hist" aria-label="Balances"><tbody id="v-bal"></tbody></table>
+        <div class="row">
+          <button class="btn btn-frost" type="button" id="b-create">Create vault on the fork</button>
+          <button class="btn" type="button" id="b-faucet">Fork faucet: 0.2 ETH into this vault</button>
+        </div>
+        <div class="row">
+          <div class="field" style="margin:0;flex:1;min-width:160px"><label for="i-dep">Deposit ETH from your wallet</label><input id="i-dep" inputmode="decimal" placeholder="0.05"></div>
+          <button class="btn" type="button" id="b-deposit" style="align-self:end">Deposit with wallet</button>
+        </div>
+        <p class="note">You can deposit before the vault exists: the address is fixed by your first key (CREATE2). Caps apply while the code is unaudited.</p>
+      </div>
+
+      <div class="card" id="c-withdraw" hidden>
+        <h2 id="withdraw">Withdraw with a one-time key</h2>
+        <div class="grid3">
+          <div class="field"><label for="i-asset">Asset</label><select id="i-asset"></select></div>
+          <div class="field"><label for="i-amt">Amount</label><input id="i-amt" inputmode="decimal" placeholder="0.01"></div>
+          <div class="field"><label for="i-to">To</label><input id="i-to" placeholder="0x..." autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="row"><button class="btn btn-frost" type="button" id="b-withdraw">Sign and withdraw</button><span class="mono muted" id="w-fee"></span></div>
+        <div id="sign" hidden>
+          <div class="signgrid" id="signgrid" aria-hidden="true"></div>
+          <div class="signmeta"><span id="s-status">signing</span><span id="s-key"></span></div>
+        </div>
+      </div>
+
+      <div class="card" id="c-rotate" hidden>
+        <h2>Rotate without spending</h2>
+        <p>Burn the current key and freeze in the next one, for example if you think the current key was exposed. The address stays the same.</p>
+        <div class="row"><button class="btn" type="button" id="b-rotate">Sign and rotate</button></div>
+      </div>
+
+      <div class="card" id="c-hist" hidden>
+        <h3>History on the fork</h3>
+        <table class="hist"><tbody id="v-hist"><tr><td>No events yet.</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>

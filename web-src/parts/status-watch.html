@@ -1,0 +1,20 @@
+<section class="sec " id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <h2 id="h-watch" class="rise">Vault Watch</h2>
+    <p class="lede rise">What the factory and the vaults on the local fork are doing, as a live feed. Aggregate only: event type, fork block and key counter. No addresses are listed and there is no address lookup.</p>
+    <div class="vw">
+      <div class="card-w vw-tick rise" aria-label="Live chain ticker">
+        <div class="vw-row"><span class="mono">Mainnet block <span class="pill live">live</span></span><b id="vw-block">-</b></div>
+        <div class="vw-row"><span class="mono">Gas price <span class="pill live">live</span></span><b id="vw-gas">-</b></div>
+        <div class="vw-row"><span class="mono">ETH/USD <span class="pill live">live</span></span><b id="vw-eth">-</b></div>
+        <div class="vw-row"><span class="mono">Blocks seen on this page</span><b id="vw-seen">0</b></div>
+        <div class="vw-pulse" aria-hidden="true"><i id="vw-pulse"></i></div>
+      </div>
+      <div class="card-w vw-feed rise">
+        <div class="vw-counts mono" id="vw-counts" aria-label="Events since you opened this page"><span>withdraw <b>0</b></span><span>key rotated <b>0</b></span><span>deposit <b>0</b></span><span>vault created <b>0</b></span></div>
+        <ol class="vw-list" id="vw-list" aria-live="polite"></ol>
+        <p class="fine" id="vw-note">Recent events are read from the server; new ones slide in when the stream delivers them. Counts above start at zero when you open the page.</p>
+      </div>
+    </div>
+  </div>
+</section>

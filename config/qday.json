@@ -1,0 +1,23 @@
+{
+  "note": "Every figure below was read from its source on 2026-12-04 (quotes in LARP-AUDIT.md). Axis = physical qubits, log scale. Logical-qubit estimates are a separate lane: they are not comparable with physical counts.",
+  "checked": "2026-12-04",
+  "built": [
+    { "id": "willow", "qubits": 105, "label": "Google Willow", "when": "Dec 2024", "what": "superconducting chip, 105 qubits", "url": "https://blog.google/technology/research/google-willow-quantum-chip/", "quote": "With 105 qubits, Willow now has [...] performance across the two system benchmarks" },
+    { "id": "caltech", "qubits": 6100, "label": "Caltech array", "when": "Sep 2025", "what": "6,100 neutral-atom qubits held in a laser grid (an array, not a full error-corrected computer)", "url": "https://www.caltech.edu/about/news/caltech-team-sets-record-with-6100-qubit-array", "quote": "Caltech physicists have created the largest qubit array ever assembled: 6,100 neutral-atom qubits trapped in a grid by lasers." }
+  ],
+  "physical": [
+    { "id": "ion26", "qubits": 19397, "label": "~26 days", "when": "Sep 2026", "what": "256-bit ECDLP on a fault-tolerant trapped-ion machine in about 25.7 days", "url": "https://arxiv.org/abs/2609.05625", "quote": "approximately 25.7 days using 19,397 physical qubits" },
+    { "id": "atom26", "qubits": 26000, "label": "a few days", "when": "Mar 2026", "what": "P-256 discrete log on reconfigurable atomic qubits", "url": "https://arxiv.org/abs/2603.28627", "quote": "the runtime for discrete logarithms on the P-256 elliptic curve could be just a few days for a system with 26,000 physical qubits" },
+    { "id": "webber1d", "qubits": 13000000, "label": "1 day", "when": "2022", "what": "Bitcoin's 256-bit curve in one day, surface code, 10^-3 gate error", "url": "https://pubs.aip.org/avs/aqs/article/4/1/013801/2835275", "quote": "To instead break the encryption within one day, it would require 13 x 10^6 physical qubits." },
+    { "id": "webber1h", "qubits": 317000000, "label": "1 hour", "when": "2022", "what": "Bitcoin's 256-bit curve in one hour, same assumptions", "url": "https://pubs.aip.org/avs/aqs/article/4/1/013801/2835275", "quote": "It would require 317 x 10^6 physical qubits to break the encryption within one hour" }
+  ],
+  "logical": [
+    { "id": "rnsl17", "qubits": 2330, "label": "2,330 logical", "when": "2017", "what": "at most 9n + 2ceil(log2 n) + 10 qubits for an n-bit prime field; n = 256 gives 2,330", "url": "https://arxiv.org/abs/1706.06752", "quote": "can be computed on a quantum computer with at most 9n + 2[log2(n)] + 10 qubits" },
+    { "id": "g26", "qubits": 1200, "label": "<1,200 logical", "when": "Mar 2026", "what": "Shor for the cryptocurrency curve with fewer than 1,200 logical qubits and 90 million Toffoli gates", "url": "https://arxiv.org/abs/2603.28846", "quote": "Shor's algorithm for this problem can execute with either <1200 logical qubits and <90 million Toffoli gates or <1450 logical qubits and <70 million Toffoli gates." },
+    { "id": "sp26", "qubits": 835, "label": "835 logical", "when": "Jul 2026", "what": "space-efficient point addition, 256-bit prime-field curve", "url": "https://arxiv.org/abs/2607.13816", "quote": "For a 256-bit prime-field curve, our construction requires only 835 logical qubits." }
+  ],
+  "standards": [
+    { "id": "nist8105", "label": "NIST IR 8105, Table 1", "url": "https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf", "quote": "ECDSA, ECDH: No longer secure. SHA-2, SHA-3: Larger output needed. Grover's search algorithm proffers a quadratic speedup on unstructured search problems." },
+    { "id": "rfc8391", "label": "RFC 8391 (XMSS, WOTS+)", "url": "https://www.rfc-editor.org/rfc/rfc8391", "quote": "This note specifies Winternitz One-Time Signature Plus (WOTS+), a one-time signature scheme" }
+  ]
+}

@@ -1,0 +1,113 @@
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">SDK, CLI and ABI</p>
+      <h1 id="h-top">Build on the <em class="nw">vault</em></h1>
+      <p class="lede">A TypeScript SDK, a command line tool and a plain HTTP API. They all use the same signing code as the browser.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/relay-800.webp" width="800" height="600" alt="A porcelain token sliding across a glass plate, leaving a thin ice-blue trail" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec " id="sdk" aria-labelledby="h-sdk">
+  <div class="wrap">
+    <h2 id="h-sdk" class="rise">SDK</h2>
+    <p class="lede rise"><code>sdk/src/index.ts</code> exports these. The SDK runs in the browser and in Node.</p>
+    <div class="tablewrap rise"><table class="data"><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td class="m">newSeed()</td><td>32 random bytes from the platform crypto source.</td></tr><tr><td class="m">seedToWords(seed)</td><td>Encode a seed as 24 words with a checksum.</td></tr><tr><td class="m">wordsToSeed(words)</td><td>Decode 24 words back to a seed, checksum verified.</td></tr><tr><td class="m">fingerprint(seed)</td><td>Short public fingerprint to confirm you typed the right words.</td></tr><tr><td class="m">pubSeedOf(seed, vaultIndex)</td><td>Public seed that masks the hash chains of a vault.</td></tr><tr><td class="m">deriveKey(seed, vaultIndex, k)</td><td>Derive one-time key k of a vault.</td></tr><tr><td class="m">keyInfo(seed, vaultIndex, k)</td><td>Public key, public key hash and public seed of key k.</td></tr><tr><td class="m">digits(msgHash)</td><td>Split a digest into 64 digits plus the 3 checksum digits.</td></tr><tr><td class="m">chain(x, i, from, to, pubSeed)</td><td>Apply hash chain steps from one position to another.</td></tr><tr><td class="m">sign(msgHash, key, onChain)</td><td>Produce the 67 signature elements, with a progress callback.</td></tr><tr><td class="m">verify(msgHash, sig, pubSeed, pkHash)</td><td>Check a signature against a public key hash.</td></tr><tr><td class="m">pkHashFromSig(msgHash, sig, pubSeed)</td><td>Compute the public key hash a signature implies.</td></tr><tr><td class="m">predictVault(factory, impl, pkHash)</td><td>CREATE2 address of a vault before it exists.</td></tr><tr><td class="m">domainSeparator(chainId, vault)</td><td>Domain separator that binds chain and vault.</td></tr><tr><td class="m">withdrawDigest(chainId, vault, req)</td><td>Digest of a withdraw: asset, recipient, amount, nonce, next key hash.</td></tr><tr><td class="m">rotateDigest(chainId, vault, nonce, next)</td><td>Digest of a rotate action.</td></tr><tr><td class="m">setRecoveryDigest(...) and cancelRecoveryDigest(...)</td><td>Digests for the optional recovery actions.</td></tr><tr><td class="m">signAction(seed, vaultIndex, nonce, digestFor, onChain)</td><td>Pick the key for this nonce, derive the next, and sign the digest.</td></tr><tr><td class="m">feeOf(amount)</td><td>The 20 bps fee for an amount, rounded down.</td></tr><tr><td class="m">encryptSeed(seed, password, fingerprint) and decryptSeed(file, password)</td><td>AES-GCM backup file with a PBKDF2 key, 600,000 iterations.</td></tr><tr><td class="m">WORDLIST, CHAIN_ID, FEE_BPS, ETH</td><td>Constants: the word list, 4663, 20 and the zero address for ETH.</td></tr></tbody></table></div>
+  <pre class="term">import { newSeed, seedToWords, signAction, withdrawDigest } from "permafrost-vault";
+
+const seed = newSeed();
+const words = seedToWords(seed);
+const s = signAction(seed, 0, nonce, (next) =&gt;
+  withdrawDigest(4663, vault, { asset, to, amount, nonce, nextPkHash: next }));</pre>
+  <p class="mono" style="color:var(--steel);margin-top:12px">Not published to npm. The package name is set in package.json only.</p>
+  </div>
+</section>
+<section class="sec " id="try" aria-labelledby="h-try">
+  <div class="wrap">
+    <h2 id="h-try" class="rise">Try the API</h2>
+    <p class="lede rise">Read-only GET requests against this server. Pick an endpoint and run it; the response below is live, not a recording.</p>
+    <div class="tryapi card-w rise" id="tryapi">
+      <div class="try-bar">
+        <label class="mono" for="try-ep">GET</label>
+        <select id="try-ep" aria-label="Endpoint">
+          <option value="/api/v1/gas">/api/v1/gas (mainnet gas price, ETH/USD)</option>
+          <option value="/api/v1/status">/api/v1/status (chain head, fork, vaults, reserve)</option>
+          <option value="/api/v1/contracts">/api/v1/contracts (factory, caps)</option>
+          <option value="/api/v1/tokens">/api/v1/tokens (verified stock tokens)</option>
+          <option value="/api/v1/fork-run">/api/v1/fork-run (the recorded fork run)</option>
+          <option value="/api/v1/exposure">/api/v1/exposure (public-key exposure sample)</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ink" id="try-run">Run</button>
+        <button type="button" class="btn btn-sm" id="try-copy">Copy as curl</button>
+      </div>
+      <pre class="term try-out" id="try-out" tabindex="0">Press Run.</pre>
+      <p class="mono try-meta" id="try-meta" aria-live="polite">no request yet</p>
+    </div>
+  </div>
+</section>
+<section class="sec " id="cli" aria-labelledby="h-cli">
+  <div class="wrap">
+    <h2 id="h-cli" class="rise">CLI</h2>
+    <p class="lede rise">The <code>permafrost</code> command talks to a local fork only. It refuses any other RPC.</p>
+    <h3 class="mono rise" style="font-weight:400;color:var(--steel);margin:26px 0 10px;font-size:13px;letter-spacing:0">node sdk/bin/permafrost.mjs --help</h3><pre class="term">permafrost - post-quantum vault CLI (local fork only, never mainnet)
+
+  permafrost new                                   make a seed: 24 words, fingerprint, vault address
+  permafrost address  --words "..."                vault address for these words
+  permafrost create   --words "..."                deploy the vault on the fork
+  permafrost status   --vault 0x..                 nonce, pkHash, balances
+  permafrost withdraw --words "..." --vault 0x.. --asset eth|0x.. --to 0x.. --amount 0.1
+  permafrost rotate   --words "..." --vault 0x..   move to the next one-time key without spending
+
+Words: --words "w1 ... w24", or --words-file path, or env PERMAFROST_WORDS.
+Options: --rpc http://127.0.0.1:8580 (only localhost/127.0.0.1 accepted), --index N (vault index, default 0), --help
+Each one-time key signs once. Write the 24 words on paper; they are the only way back in.</pre>
+  <h3 class="mono rise" style="font-weight:400;color:var(--steel);margin:26px 0 10px;font-size:13px;letter-spacing:0">Run on the local fork, from docs/CLI-RUN.md. Throwaway seed.</h3><pre class="term">$ permafrost address --words-file words.txt
+fingerprint:   0x868ccd8f
+vault address: 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+
+$ permafrost create --words-file words.txt
+created vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+tx 0x81cdb466f000739819f9feb199d1dfb855650602789cd240bc127a1bbcaec45b  gas 241664
+first pkHash 0x11d5723dbf8e0799c0afc0b24ba4bfb906ddaf135a507f39eb0abe0a82c8bf78
+
+# deposit 0.1 ETH (plain transfer from the fork relayer)
+  {"jsonrpc":"2.0","id":1,"result":"0xe62b3069b6e894cbfa5c0606bd7def7d84ae3cd02f241b26ee31ac7e8695c68c"}
+
+$ permafrost status --vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+vault:   0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+nonce:   0  (one-time keys used)
+pkHash:  0x11d5723dbf8e0799c0afc0b24ba4bfb906ddaf135a507f39eb0abe0a82c8bf78
+ETH:     0.1
+
+$ permafrost withdraw --words-file words.txt --vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11 --asset eth --to 0x000000000000000000000000000000000000bEEF --amount 0.05
+withdrew 0.05 (fee 0.0001, recipient gets 0.0499) to 0x000000000000000000000000000000000000bEEF
+key 0 used and burned; next pkHash 0x7b4239a2c0c237a0e3728825a8c65b97a7c01a32cb78bdb06953a982dcb84c42</pre>
+  </div>
+</section>
+<section class="sec " id="relay" aria-labelledby="h-relay">
+  <div class="wrap">
+    <h2 id="h-relay" class="rise">Relaying</h2>
+    <p class="lede rise">Anyone may submit a signed action. The signature binds recipient and amount, so a relayer cannot change them.</p>
+    <div class="cols" style="margin-top:30px"><div><p class="prose rise">On the local fork, <code>POST /api/v1/relay</code> sends your calldata through the fork relayer. It accepts <code>createVault</code> on the factory and <code>withdraw</code>, <code>rotate</code>, <code>setRecovery</code> and <code>cancelRecovery</code> on a vault. Everything else is refused.</p><pre class="term">curl -s -X POST http://127.0.0.1:5380/api/v1/relay \
+  -H 'content-type: application/json' \
+  -d '{"to":"0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c","data":"0x&lt;withdraw calldata&gt;"}'</pre></div>
+  <div><p class="mono" style="color:var(--steel);margin:0 0 10px">Response shape. Values are from the fork run withdraw.</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "fn": "withdraw",
+    "tx": "0xefae18cf487c833b7f3142bd40c556fca6dd9872ffbb6449a84f8f611608e0ee",
+    "block": 129686183,
+    "gasUsed": 268414,
+    "relayer": "0xe0790a8d4fda9b47566512e266161960d187b62b"
+  }
+}</pre></div></div>
+  </div>
+</section>
+<section class="sec " id="api" aria-labelledby="h-api">
+  <div class="wrap">
+    <h2 id="h-api" class="rise">ABI and API</h2>
+    <p class="lede rise">The contract ABI is at <a href="/abi.json">/abi.json</a>. The full API reference with example responses is in <a href="/docs#api">the docs</a>.</p>
+    <div class="tablewrap rise"><table class="data"><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td class="m">GET</td><td class="m">/api/v1/status</td><td>Chain head, fork head, factory, vault count, reserve, exposure age.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/vaults/:address</td><td>Nonce, pkHash, balances and events of one vault. Unknown address: created false.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/exposure</td><td>Exposure sample with method and per-token totals.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/fork-run</td><td>The recorded fork run: create, deposits, withdraw, rotate.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/contracts</td><td>Factory, reserve, implementation, router and caps.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/gas</td><td>Live mainnet gas price, ETH/USD feed and the L1 data gas for a withdraw-sized calldata.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/tokens</td><td>Verified token list with decimals.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/events</td><td>Server-sent events: block and vault events.</td></tr><tr><td class="m">POST</td><td class="m">/api/v1/relay</td><td>Submit a signed vault call from the fork relayer.</td></tr><tr><td class="m">POST</td><td class="m">/api/v1/fork/faucet</td><td>Fork-only ETH and USDG for a test address.</td></tr></tbody></table></div>
+  </div>
+</section>

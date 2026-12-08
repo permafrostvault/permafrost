@@ -1,0 +1,37 @@
+{
+  "name": "permafrost-vault",
+  "version": "0.1.0",
+  "description": "Permafrost: a vault on Robinhood Chain that only opens with a WOTS+ post-quantum signature. SDK, CLI, local server.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "permafrost": "sdk/bin/permafrost.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "fork": "node scripts/fork.mjs",
+    "build": "node scripts/build-web.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:forge": "cd contracts && forge test",
+    "outsider": "node test/outsider.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "esbuild": "^0.24.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "1.49",
+    "three": "^0.170.0"
+  }
+}

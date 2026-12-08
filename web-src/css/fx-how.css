@@ -1,0 +1,22 @@
+/* ---- how: scroll-driven withdraw */
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
+.tk-steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tk-step{display:grid;grid-template-columns:34px 1fr;gap:14px;min-height:46vh;align-content:center;opacity:.38;transition:opacity .4s var(--ease)}
+.tk-step.on{opacity:1}
+.tk-step .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--hair2);background:var(--card);color:var(--steel);transition:background .3s,color .3s,border-color .3s}
+.tk-step.on .n{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tk-step h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.04em;margin:3px 0 8px}
+.tk-step p{margin:0;color:var(--steel);max-width:44ch}
+.tk-sticky{position:sticky;top:96px}
+.tk-card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.tk-h{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--steel)}.tk-h b{color:var(--ink);font-weight:500}
+.tk-chains{display:grid;grid-template-columns:repeat(67,1fr);gap:2px;height:190px;margin:16px 0 6px}
+.tk-chains b{position:relative;background:var(--bg2);border-radius:2px;overflow:hidden}
+.tk-chains i{position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;will-change:transform}
+.tk-chains[data-ph="2"] i{background:linear-gradient(0deg,var(--ink) 0,var(--ice) 100%)}
+.tk-chains[data-ph="3"] i{background:var(--ice)}
+.tk-chains b.ck{background:var(--ice-soft)}
+.tk-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--steel)}
+.tk-bar{height:3px;border-radius:3px;background:var(--hair2);margin:14px 0;overflow:hidden}.tk-bar i{display:block;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0 50%}
+.tk-out{display:grid;gap:8px;margin:0;font-size:12.5px}.tk-out div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding-top:8px}.tk-out dt{color:var(--steel)}.tk-out dd{margin:0;text-align:right}
+@media (max-width:900px){.tk{grid-template-columns:1fr}.tk-sticky{position:sticky;top:70px;order:-1;z-index:3}.tk-step{min-height:34vh}.tk-chains{height:120px}}

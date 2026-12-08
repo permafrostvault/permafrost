@@ -1,0 +1,1 @@
+var t,o,n;function l(){return t??=Promise.all([import("./gsap-RY2PKOCU.js"),import("./ScrollTrigger-76YVSRON.js")]).then(([i,s])=>{let{gsap:e}=i,{ScrollTrigger:r}=s;return e.registerPlugin(r),e.ticker.lagSmoothing(0),n=r,document.fonts?.ready.then(g),{gsap:e,ScrollTrigger:r}}),t}function g(){clearTimeout(o),o=setTimeout(()=>n?.refresh(),80)}export{l as a,g as b};

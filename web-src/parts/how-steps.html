@@ -1,0 +1,22 @@
+<section class="sec " id="steps" aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps" class="rise">One withdraw, four steps</h2>
+    <p class="lede rise">Scroll through the steps. The 67 bars on the right are the real signature of the fork run withdraw: each bar climbs its own hash chain to the digit that was signed, then the contract climbs the rest of the way.</p>
+    <div class="tk" id="tk" data-digits="{{fr_digits}}" data-bytes="{{fr_bytes}}" data-tx="{{fr_txS}}" data-before="{{fr_beforeS}}" data-after="{{fr_afterS}}">
+      <ol class="tk-steps">
+        <li class="tk-step on"><span class="n mono">1</span><div><h3>You sign</h3><p>Each of the 67 chains is hashed forward from its secret to one digit of the digest. Nothing is sent yet.</p></div></li>
+        <li class="tk-step"><span class="n mono">2</span><div><h3>Anyone submits</h3><p>The signature, recipient and amount travel as calldata. The sender can deliver it as signed or not at all.</p></div></li>
+        <li class="tk-step"><span class="n mono">3</span><div><h3>The contract finishes the chains</h3><p>It hashes every revealed element the remaining steps up to position 15 and collects the 67 chain ends.</p></div></li>
+        <li class="tk-step"><span class="n mono">4</span><div><h3>Ends match, the next key freezes in</h3><p>The hash of the 67 ends equals the stored key hash. The funds move and the stored hash becomes the hash of the next key.</p></div></li>
+      </ol>
+      <div class="tk-sticky"><div class="tk-card">
+        <div class="tk-h mono"><b id="tk-phase">1 / 4 sign</b><span id="tk-count">0 hash steps</span></div>
+        <div class="tk-chains" id="tk-chains" aria-hidden="true"></div>
+        <div class="tk-axis mono" aria-hidden="true"><span>chain 0</span><span>checksum, chains 64 to 66</span></div>
+        <div class="tk-bar" aria-hidden="true"><i id="tk-bytes"></i></div>
+        <dl class="tk-out mono"><div><dt id="tk-k">hash steps by you</dt><dd id="tk-v">0 of 0</dd></div><div><dt>fork run tx</dt><dd id="tk-tx">-</dd></div></dl>
+      </div></div>
+    </div>
+    <p class="mono rise" style="color:var(--steel);margin-top:18px">From the fork run withdraw: {{fr_bytes}} bytes of calldata, {{fr_gas}} gas, key hash {{fr_beforeS}} to {{fr_afterS}}.</p>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section class="sec " id="try" aria-labelledby="h-try">
+  <div class="wrap">
+    <h2 id="h-try" class="rise">Try the API</h2>
+    <p class="lede rise">Read-only GET requests against this server. Pick an endpoint and run it; the response below is live, not a recording.</p>
+    <div class="tryapi card-w rise" id="tryapi">
+      <div class="try-bar">
+        <label class="mono" for="try-ep">GET</label>
+        <select id="try-ep" aria-label="Endpoint">
+          <option value="/api/v1/gas">/api/v1/gas (mainnet gas price, ETH/USD)</option>
+          <option value="/api/v1/status">/api/v1/status (chain head, fork, vaults, reserve)</option>
+          <option value="/api/v1/contracts">/api/v1/contracts (factory, caps)</option>
+          <option value="/api/v1/tokens">/api/v1/tokens (verified stock tokens)</option>
+          <option value="/api/v1/fork-run">/api/v1/fork-run (the recorded fork run)</option>
+          <option value="/api/v1/exposure">/api/v1/exposure (public-key exposure sample)</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ink" id="try-run">Run</button>
+        <button type="button" class="btn btn-sm" id="try-copy">Copy as curl</button>
+      </div>
+      <pre class="term try-out" id="try-out" tabindex="0">Press Run.</pre>
+      <p class="mono try-meta" id="try-meta" aria-live="polite">no request yet</p>
+    </div>
+  </div>
+</section>

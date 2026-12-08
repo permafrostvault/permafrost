@@ -1,0 +1,419 @@
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">Spec and API</p>
+      <h1 id="h-top">The spec, and the <em class="nw">API</em></h1>
+      <p class="lede">The exact WOTS+ parameters, key derivation, digests and contract behaviour, followed by every HTTP endpoint with a real response.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/shield-640.webp" width="640" height="640" alt="A porcelain shield with a keyhole lit ice blue from inside" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="h-spec" style="padding-bottom:40px"><div class="wrap two"><nav class="toc" aria-label="Contents"><ul>{{specToc}}<li><a href="#api">API reference</a></li></ul></nav><div class="prose"><h2 id="h-spec" style="font-size:clamp(30px,3.6vw,44px);margin-bottom:10px">Specification</h2>{{spec}}</div></div></section>
+<section class="sec " id="try" aria-labelledby="h-try">
+  <div class="wrap">
+    <h2 id="h-try" class="rise">Try the API</h2>
+    <p class="lede rise">Read-only GET requests against this server. Pick an endpoint and run it; the response below is live, not a recording.</p>
+    <div class="tryapi card-w rise" id="tryapi">
+      <div class="try-bar">
+        <label class="mono" for="try-ep">GET</label>
+        <select id="try-ep" aria-label="Endpoint">
+          <option value="/api/v1/gas">/api/v1/gas (mainnet gas price, ETH/USD)</option>
+          <option value="/api/v1/status">/api/v1/status (chain head, fork, vaults, reserve)</option>
+          <option value="/api/v1/contracts">/api/v1/contracts (factory, caps)</option>
+          <option value="/api/v1/tokens">/api/v1/tokens (verified stock tokens)</option>
+          <option value="/api/v1/fork-run">/api/v1/fork-run (the recorded fork run)</option>
+          <option value="/api/v1/exposure">/api/v1/exposure (public-key exposure sample)</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ink" id="try-run">Run</button>
+        <button type="button" class="btn btn-sm" id="try-copy">Copy as curl</button>
+      </div>
+      <pre class="term try-out" id="try-out" tabindex="0">Press Run.</pre>
+      <p class="mono try-meta" id="try-meta" aria-live="polite">no request yet</p>
+    </div>
+  </div>
+</section>
+<section class="sec " id="api" aria-labelledby="h-api">
+  <div class="wrap">
+    <h2 id="h-api" class="rise">API</h2>
+    <p class="lede rise">Base URL <span class="mono">http://127.0.0.1:5380</span>. Responses are <span class="mono">{ ok, data }</span>. Examples were captured from the running server, with long arrays trimmed to two items and a "..." marker.</p>
+    <div class="prose" style="max-width:96ch"><h4 id="api-status">/api/v1/status</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/status</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "mainnet": {
+      "chainId": 4663,
+      "block": 129710551,
+      "intervalSec": 0.105,
+      "readAt": 1796375819,
+      "error": null
+    },
+    "fork": {
+      "label": "local fork",
+      "block": 129705894,
+      "forkedFromBlock": 129705862,
+      "rpc": "same-origin /rpc"
+    },
+    "deployment": {
+      "network": "local fork of Robinhood Chain mainnet (anvil)",
+      "factory": "0xc6c7390ffa8808bb85bd2dfe4601b89faaf70c97",
+      "implementation": "0x3B241A8a5dA57B7DfD3ff1a0Fd471705ECA339C5",
+      "reserve": "0xc4d46c0bb898b661e76fd1782ea031c2fc2bd329",
+      "mainnet": null,
+      "mainnetNote": "mainnet address appears at deploy"
+    },
+    "vaults": {
+      "count": 6,
+      "label": "local fork"
+    },
+    "valueInside": {
+      "usd": 2067.75,
+      "byAsset": {
+        "ETH": {
+          "units": 1.08,
+          "usd": 1667.7468000000001
+        },
+        "USDG": {
+          "units": 400,
+          "usd": 400
+        }
+      },
+      "at": 1796375820,
+      "label": "local fork"
+    },
+    "reserve": {
+      "address": "0xc4d46c0bb898b661e76fd1782ea031c2fc2bd329",
+      "eth": "0.00074",
+      "usdg": "0.20",
+      "token": null,
+      "buyAndBurnLive": false,
+      "burnCount": 0,
+      "note": "fees accumulate here; buy &amp; burn turns on at launch"
+    },
+    "exposure": {
+      "measuredAt": 1796374942,
+      "ageSec": 890,
+      "exposed": 218,
+      "eoa": 232
+    },
+    "token": {
+      "ca": null,
+      "label": "Contract address appears here at launch"
+    },
+    "events": {
+      "last": [
+        { "type": "Rotated", "vault": "0x47af87C8C8e165Cd3b7d2ecFfD6818AA42DAF2Bb", "block": 129741343, "tx": "0x243a676d...5c28d", "nonce": 1 },
+        { "type": "Withdrawn", "vault": "0x47af87C8C8e165Cd3b7d2ecFfD6818AA42DAF2Bb", "block": 129741342, "tx": "0x2fbf9e2b...0ad69", "nonce": 0 }
+      ],
+      "lastWithdraw": { "block": 129741342, "tx": "0x2fbf9e2b...0ad69", "vault": "0x47af87C8C8e165Cd3b7d2ecFfD6818AA42DAF2Bb", "nonce": 0, "gasUsed": 237180 },
+      "total": 26,
+      "label": "local fork"
+    },
+    "server": {
+      "startedAt": 1796375488,
+      "sseClients": 1
+    }
+  }
+}</pre>
+<p>v2: <code>events.last</code> holds the 6 newest vault events across all vaults on the fork (newest first, up to 6 shown here shortened); <code>events.lastWithdraw.gasUsed</code> is read from that withdraw's receipt.</p>
+<h4 id="api-vault">/api/v1/vaults/0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/vaults/0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "created": true,
+    "address": "0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c",
+    "pkHash": "0x3e2c26d7504034b397e0d187bb783bff52408d02e4b2d307093b0f8b02de4c11",
+    "pubSeed": "0x99c598c6cb6aaed7c55d98fb21fbddbdda7acaf1a4d1689af5e3e68b0269966c",
+    "nonce": 3,
+    "recovery": null,
+    "recoveryStartedAt": null,
+    "balances": [
+      {
+        "symbol": "ETH",
+        "address": null,
+        "decimals": 18,
+        "raw": "750000000000000000"
+      },
+      {
+        "symbol": "USDG",
+        "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "decimals": 6,
+        "raw": "400000000"
+      }
+    ],
+    "createdTx": "0x0610e73849b28345eecfca1957d4f2b6128fb86b40d673e25acec3738d26db8c",
+    "events": [
+      {
+        "type": "Deposited",
+        "vault": "0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c",
+        "block": 129705866,
+        "tx": "0x4f894d826320e589c515b7428900448fc8734c63f1e50308ccf73b19338ced3e",
+        "asset": "0x0000000000000000000000000000000000000000",
+        "from": "0x8a7A4d3B0eaa61f40aB1014636710110167574B1",
+        "amount": "1000000000000000000"
+      },
+      {
+        "type": "Deposited",
+        "vault": "0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c",
+        "block": 129705868,
+        "tx": "0x58ebf879be54a2dacb12c928648e81ace2007845b3f721b22143175317d4a492",
+        "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "from": "0x8a7A4d3B0eaa61f40aB1014636710110167574B1",
+        "amount": "500000000"
+      },
+      "..."
+    ]
+  }
+}</pre><p>An address with no vault returns status 200 with <code>created: false</code>. Real vaults return <code>created: true</code>.</p><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/vaults/0x000000000000000000000000000000000000bEEF</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "address": "0x000000000000000000000000000000000000bEEF",
+    "created": false,
+    "note": "no Permafrost vault at this address on the local fork (yet)"
+  }
+}</pre>
+<h4 id="api-exposure">/api/v1/exposure</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/exposure</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "label": "sample, refreshed every 10 min",
+    "method": {
+      "sample": "top 50 balances among addresses that received the token in recent Transfer logs",
+      "window": "logs walked back from the head until 1,000 distinct recipients or 2,000,000 blocks",
+      "exposed": "ECDSA account (no code, or an EIP-7702 delegation) with nonce &gt; 0: it has signed a transaction, so its public key can be recovered from chain data",
+      "value": "balance x Chainlink price on Robinhood Chain (USDG = 1.00)",
+      "privacy": "aggregates only; no address is stored or returned",
+      "refresh": "every 10 minutes"
+    },
+    "head": 129696521,
+    "measuredAt": 1796374942,
+    "tookMs": 581775,
+    "totals": {
+      "tokens": 12,
+      "sampled": 600,
+      "contracts": 368,
+      "eoa": 232,
+      "exposed": 218,
+      "sampleValueUsd": 377666543,
+      "exposedValueUsd": 58041142
+    },
+    "tokens": [
+      {
+        "symbol": "USDG",
+        "recipientsSeen": 1047,
+        "blocksScanned": 9374,
+        "fromBlock": 129687148,
+        "sampled": 50,
+        "contracts": 37,
+        "eoa": 13,
+        "exposed": 12,
+        "price": 1,
+        "sampleValueUsd": 332992598,
+        "exposedValueUsd": 54580743
+      },
+      {
+        "symbol": "TSLA",
+        "error": "read failed this round"
+      },
+      "..."
+    ],
+    "ageSec": 890
+  }
+}</pre>
+<h4 id="api-gas">/api/v1/gas</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/gas</p><p>Read only, Robinhood Chain mainnet: eth_gasPrice, the ETH/USD price feed, and the extra L1 gas Arbitrum Nitro charges for a 2,276-byte withdraw calldata (NodeInterface.gasEstimateL1Component via eth_call). Cached 15 s. The home costs table prices its gas figures with it.</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "chainId": 4663,
+    "gasPriceWei": "20340000",
+    "gasPriceGwei": 0.02034,
+    "ethUsd": 1432.66238374,
+    "l1": {
+      "gasForL1": 0,
+      "calldataBytes": 2276,
+      "note": "extra gas units Arbitrum charges to post a withdraw-sized calldata to L1, at the current L1 price"
+    },
+    "readAt": 1796604546,
+    "source": "Robinhood Chain mainnet eth_gasPrice + ETH/USD price feed (read-only)"
+  }
+}</pre>
+<h4 id="api-forkrun">/api/v1/fork-run</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/fork-run</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "label": "fork run",
+    "note": "Local anvil fork of Robinhood Chain mainnet. Demo vault from a PUBLIC fork-only seed. Not mainnet.",
+    "at": "2026-12-04T08:35:08.228Z",
+    "forkBlock": 129686174,
+    "vault": "0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c",
+    "factory": "0xc6c7390ffa8808bb85bd2dfe4601b89faaf70c97",
+    "predicted": "0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c",
+    "create": {
+      "tx": "0x52bd0447be56574d554138e28c91ce80412b0a5cd485ec57da0ede7a0da3ee97",
+      "gasUsed": 258848,
+      "firstPkHash": "0xc7bf3debef61e91f7eb47806d0aebe525c2e8b67ee5024bdd287f0b3dfdaec38",
+      "pubSeed": "0x99c598c6cb6aaed7c55d98fb21fbddbdda7acaf1a4d1689af5e3e68b0269966c"
+    },
+    "deposits": [
+      {
+        "asset": "ETH",
+        "amount": "1000000000000000000",
+        "tx": "0xc8abe00f668b8e58768928117651b7bca13ee305a55b5fda0c92dd7a35523058"
+      },
+      {
+        "asset": "USDG",
+        "amount": "500000000",
+        "tx": "0x008479888c1ccb99a88226486b79e43113d0a36c5ed8646d5353c15f67833c71",
+        "gasUsed": 87802
+      }
+    ],
+    "steps": [
+      {
+        "kind": "withdraw",
+        "asset": "0x0000000000000000000000000000000000000000",
+        "amount": "250000000000000000",
+        "to": "0xe4d33748d9d349905919cc0bd0e72c85d1eff32d",
+        "nonceBefore": 0,
+        "nonceAfter": 1,
+        "pkHashBefore": "0xc7bf3debef61e91f7eb47806d0aebe525c2e8b67ee5024bdd287f0b3dfdaec38",
+        "pkHashAfter": "0xb10d2f4d32b086d5db1fef1c3c472226c3545812c68227a300cf1886e002ff6b",
+        "committedNext": "0xb10d2f4d32b086d5db1fef1c3c472226c3545812c68227a300cf1886e002ff6b",
+        "digest": "0x2fc47887629f4ff1365f011d50d168df8abd45337bbfc009c21189db8d600760",
+        "digits": [
+          2,
+          15,
+          "..."
+        ],
+        "sigFirst": [
+          "0x5bb7162edfffb184d77e6891fa7cb0883fc26250acf641231f8ae5af17a96d45",
+          "0x6cc4995f2be642f353274173c5ba05237b0f77090cc892092809c203804bfab6",
+          "..."
+        ],
+        "gasUsed": 268414,
+        "tx": "0xefae18cf487c833b7f3142bd40c556fca6dd9872ffbb6449a84f8f611608e0ee",
+        "block": 129686183,
+        "calldataBytes": 2276,
+        "signMsNode": 43,
+        "submittedBy": "0xe0790a8d4fda9b47566512e266161960d187b62b"
+      },
+      {
+        "kind": "rotate",
+        "asset": null,
+        "amount": "0",
+        "to": "0xe4d33748d9d349905919cc0bd0e72c85d1eff32d",
+        "nonceBefore": 1,
+        "nonceAfter": 2,
+        "pkHashBefore": "0xb10d2f4d32b086d5db1fef1c3c472226c3545812c68227a300cf1886e002ff6b",
+        "pkHashAfter": "0xba19d35adeed0057d4b75974aa654f9f8ca4a25ce842fd96b50116ce3e35e178",
+        "committedNext": "0xba19d35adeed0057d4b75974aa654f9f8ca4a25ce842fd96b50116ce3e35e178",
+        "digest": "0x021535337dad601b2fbdeb41db834378838f578a5a3e735919f1cabd8717662d",
+        "digits": [
+          0,
+          2,
+          "..."
+        ],
+        "sigFirst": [
+          "0xa3c9d9ff3ce4766dde36a37a0e8e05965414e0f52b81abd2f474fe7a028b4c06",
+          "0xe7f2f949b19a48457313f0a8999e6c513599f70243318de0880e681c41086e54",
+          "..."
+        ],
+        "gasUsed": 197896,
+        "tx": "0x2ca6e7ad8b8b6e19f3dc59002b022199f26c49929d006e9ae809d47bb7145960",
+        "block": 129686184,
+        "calldataBytes": 2180,
+        "signMsNode": 52,
+        "submittedBy": "0xe0790a8d4fda9b47566512e266161960d187b62b"
+      },
+      "..."
+    ],
+    "reserveEth": "0.0005"
+  }
+}</pre>
+<h4 id="api-contracts">/api/v1/contracts</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/contracts</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "network": "local fork of Robinhood Chain mainnet (anvil)",
+    "chainId": 4663,
+    "factory": {
+      "address": "0xc6c7390ffa8808bb85bd2dfe4601b89faaf70c97",
+      "tx": "0x9aec4c4c99bab186523000c78eca2f756c324c046abfda2d395310569d727ab7",
+      "block": 129686177,
+      "gasUsed": 2776345
+    },
+    "reserve": {
+      "address": "0xc4d46c0bb898b661e76fd1782ea031c2fc2bd329",
+      "tx": "0x92d5ee14f671434a1652b4c41d25f83344a24c03fda15a8faea8f4c5bf7602a3",
+      "block": 129686175,
+      "gasUsed": 1113665
+    },
+    "implementation": "0x3B241A8a5dA57B7DfD3ff1a0Fd471705ECA339C5",
+    "router": "0xCaf681a66D020601342297493863E78C959E5cb2",
+    "weth": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+    "caps": [
+      {
+        "symbol": "ETH",
+        "address": "0x0000000000000000000000000000000000000000",
+        "cap": "10000000000000000000"
+      },
+      {
+        "symbol": "WETH",
+        "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+        "cap": "10000000000000000000"
+      },
+      "..."
+    ],
+    "abi": "/abi.json",
+    "mainnet": null
+  }
+}</pre>
+<h4 id="api-tokens">/api/v1/tokens</h4><p class="mono" style="color:var(--steel)">curl -s http://127.0.0.1:5380/api/v1/tokens</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "chainId": 4663,
+    "verifiedAtBlock": 129684031,
+    "verifiedAt": "2026-12-04T08:31:13.780Z",
+    "tokens": [
+      {
+        "symbol": "WETH",
+        "name": "Wrapped Ether",
+        "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+        "decimals": 18,
+        "kind": "eth"
+      },
+      {
+        "symbol": "USDG",
+        "name": "Global Dollar",
+        "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "decimals": 6,
+        "kind": "stable"
+      },
+      "..."
+    ]
+  }
+}</pre>
+<h4 id="api-events">/api/v1/events</h4><p class="mono" style="color:var(--steel)">curl -sN http://127.0.0.1:5380/api/v1/events</p><pre class="term">retry: 3000</pre><p>Event types: <code>block</code> for the chain head, and vault events such as <code>Deposited</code>, <code>Withdrawn</code> and <code>Rotated</code>.</p>
+<h4 id="api-relay">POST /api/v1/relay</h4><p>Body: <code>{ "to": address, "data": hex }</code>. Errors use <code>{ "ok": false, "error": text }</code> with status 400, 403, 404 or 422.</p><pre class="term">curl -s -X POST http://127.0.0.1:5380/api/v1/relay \
+  -H 'content-type: application/json' \
+  -d '{"to":"0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c","data":"0x&lt;withdraw calldata&gt;"}'
+
+{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "fn": "withdraw",
+    "tx": "0xefae18cf487c833b7f3142bd40c556fca6dd9872ffbb6449a84f8f611608e0ee",
+    "block": 129686183,
+    "gasUsed": 268414,
+    "relayer": "0xe0790a8d4fda9b47566512e266161960d187b62b"
+  }
+}</pre>
+<h4 id="api-faucet">POST /api/v1/fork/faucet</h4><p>Body: <code>{ "address": address }</code>. Fork only. One drip per address per minute: 0.2 ETH, plus 250 USDG for a non-vault address.</p><pre class="term">curl -s -X POST http://127.0.0.1:5380/api/v1/fork/faucet -H 'content-type: application/json' -d '{"address":"0x000000000000000000000000000000000000bEEF"}'
+
+{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "address": "0x000000000000000000000000000000000000bEEF",
+    "eth": "0.2",
+    "usdg": "250",
+    "note": "local fork only: written to fork state, never mainnet"
+  }
+}</pre></div>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+/* v5 motion layer: stagger, frost page leave, tilt + sheen, hero light, depth rail, Lenis, plus the per-page interactives.
+   Only transform / opacity / clip-path animate. Everything is inside no-preference or js-only rules. */
+.js .rise.in{transition-delay:calc(var(--rd,0) * 70ms)}
+.js .rise.in.rd0{transition-delay:0s}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+
+/* frost fade between pages */
+#fx-leave{position:fixed;inset:0;z-index:900;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .17s ease-out}
+#fx-leave.on{opacity:1}
+#fx-leave i{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ice);transform:scaleX(0);transform-origin:0 50%;transition:transform .19s var(--ease)}
+#fx-leave.on i{transform:scaleX(1)}
+
+/* card tilt + light sweep */
+.sheen{position:absolute!important;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.7),rgba(124,196,242,.14) 45%,transparent 70%)}
+.js [data-tilt]{transition:transform .5s var(--ease),box-shadow .3s}
+.js [data-tilt].tilting{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .16s ease-out,box-shadow .3s;box-shadow:0 1px 2px rgba(20,30,45,.05),0 40px 70px -34px rgba(20,30,45,.3)}
+[data-tilt].tilting>.sheen{opacity:1}
+.btn{transition:translate .28s var(--ease),background .2s,border-color .2s,color .2s,transform .2s}
+
+/* hero art: pointer parallax + soft ice light */
+.stage-media .glow,.ph-art .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at var(--lx,50%) var(--ly,45%),rgba(124,196,242,.34),transparent 62%);mix-blend-mode:multiply}
+.stage-media.lit .glow,.ph-art.lit .glow{opacity:1}
+.stage-media img,.stage-media video,.ph-art img{transition:translate .6s var(--ease)}
+.stage-media.lit img,.stage-media.lit video{translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -9px)}
+.ph-art.lit img{translate:calc(var(--px,0) * -12px) calc(var(--py,0) * -9px)}
+
+/* depth rail */
+#gauge{position:fixed;right:14px;top:50%;height:min(52vh,420px);width:14px;transform:translateY(-50%);z-index:40}
+#gauge .rl{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--hair2);border-radius:2px;overflow:hidden}
+#gauge .fill{position:absolute;inset:0;background:var(--ice);transform:scaleY(0);transform-origin:50% 0;will-change:transform}
+#gauge ol{list-style:none;margin:0;padding:0}
+#gauge li{position:absolute;left:0;width:14px;height:14px;margin-top:-7px}
+#gauge a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
+#gauge a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--card);border:1.5px solid var(--grey);transition:transform .2s var(--ease),background .2s,border-color .2s}
+#gauge a.past::before{border-color:var(--ice);background:var(--ice-soft)}
+#gauge a.on::before{transform:scale(1.5);background:var(--ice);border-color:var(--ice)}
+#gauge a::after{content:attr(data-label);position:absolute;right:20px;top:50%;translate:6px -50%;white-space:nowrap;font:12px/1 var(--mono);padding:6px 9px;border-radius:8px;background:var(--ink);color:#fff;opacity:0;pointer-events:none;transition:opacity .18s,translate .18s var(--ease)}
+#gauge a:hover::after,#gauge a:focus-visible::after{opacity:1;translate:0 -50%}
+@media (max-width:980px){#gauge{display:none}}
+
+/* logo: stays put on hover, the facets re-freeze (critical.css) */
+.brand .mk{overflow:visible}
+
+/* ---- home: freeze meter */
+.fmeter{padding:clamp(56px,7vw,96px) 0 4px}
+.fm{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px}
+.fm-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fm-top h2{font-size:18px;letter-spacing:-.03em}
+.fm-last{margin-left:auto;color:var(--steel)}
+.fm-track{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:18px 0 10px}
+.fm-track i{height:34px;border-radius:7px;background:var(--bg2);border:1px dashed var(--hair2);transition:background .4s,border-color .4s,transform .4s var(--ease)}
+.fm-track i.on{border-style:solid;border-color:transparent}
+.fm-track i.k-w{background:var(--ink)}.fm-track i.k-r{background:var(--ice)}.fm-track i.k-d{background:var(--steel)}.fm-track i.k-v{background:var(--ice-soft);border-color:var(--ice)}
+.fm-track i.pop{animation:fmpop 1s var(--ease)}
+@keyframes fmpop{0%{transform:scaleY(.3);box-shadow:0 0 0 0 rgba(61,155,224,.6)}40%{transform:scaleY(1.18);box-shadow:0 0 0 10px rgba(61,155,224,0)}100%{transform:none}}
+.fm-key{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--steel)}
+.fm-key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--bg2);border:1px dashed var(--hair2)}
+.fm-key .k-w::before{background:var(--ink);border:0}.fm-key .k-r::before{background:var(--ice);border:0}.fm-key .k-d::before{background:var(--steel);border:0}.fm-key .k-v::before{background:var(--ice-soft);border:1px solid var(--ice)}
+.fm-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 10px}
+.fm-nums div{padding-top:12px;border-top:1px solid var(--hair)}
+.fm-nums dt{font:12px var(--mono);color:var(--steel)}.fm-nums dd{margin:4px 0 0;font:500 clamp(22px,2.4vw,30px)/1.1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.fm-nums{grid-template-columns:repeat(2,1fr)}.fm-last{margin-left:0;width:100%}.fm{padding:18px 16px}}
+/* costs slider */
+.range{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:14px 0 0;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ice),var(--hair2))}
+.range::-moz-range-track{height:4px;border-radius:4px;background:var(--hair2)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--card);border:2px solid var(--ice);box-shadow:0 4px 12px -3px rgba(61,155,224,.5);transition:transform .15s var(--ease)}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--ice)}
+.range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.range-ends{display:flex;justify-content:space-between;color:var(--steel);font-size:11px;margin:2px 0 0}
+.calc-out b{font-variant-numeric:tabular-nums}
+/* use-case tabs: the panel slides in, the tab underline follows */
+.tp:not([hidden]){animation:tpin .45s var(--ease)}
+@keyframes tpin{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+/* v8 still render mode (?still=1, build tool only): just the hero canvas, nothing else */
+html.still-mode header.site,html.still-mode .hero-copy,html.still-mode .beats,html.still-mode .beat-bar,html.still-mode .hero-stats,html.still-mode main>section:not(.hero),html.still-mode #ld,html.still-mode #snow,html.still-mode #gauge,html.still-mode footer,html.still-mode .chip-pulse,html.still-mode .stage .still{display:none!important}
+html.still-mode .stage canvas{opacity:1}
+html.still-mode .hero{margin-top:0}
+html.still-mode body{background:transparent}

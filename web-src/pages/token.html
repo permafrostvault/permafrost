@@ -1,0 +1,52 @@
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">$PFROST</p>
+      <h1 id="h-top">The $PFROST <em class="nw">reserve</em></h1>
+      <p class="lede">Withdrawal fees collect in a reserve contract. Once the token is live, that reserve buys $PFROST and burns it. Everything on this page is read from the contract.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/icon-640.webp" width="640" height="640" alt="The Permafrost P mark as a glossy ink tile with a white porcelain P and an ice-blue node" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec " id="addresses" aria-labelledby="h-addresses">
+  <div class="wrap">
+    <h2 id="h-addresses" class="rise">Contract addresses</h2>
+    <p class="lede rise">Addresses are shown as they are. The token address appears at launch.</p>
+    <div class="addrs">
+   <div class="addr"><div class="what">$PFROST<small>token, Robinhood Chain</small></div><div class="val muted" data-ca>{{caLabel}}</div><div class="acts"></div></div>
+   <div class="addr"><div class="what">Fee reserve<small><span class="pill fork">local fork</span></small></div><div class="val" id="a-reserve">-</div><div class="acts"><button type="button" data-copy="a-reserve">Copy</button></div></div>
+   <div class="addr"><div class="what">Dead address<small>burn target</small></div><div class="val" id="a-dead">0x000000000000000000000000000000000000dEaD</div><div class="acts"><button type="button" data-copy="a-dead">Copy</button></div></div></div>
+  </div>
+</section>
+<section class="sec " id="reserve" aria-labelledby="h-reserve">
+  <div class="wrap">
+    <h2 id="h-reserve" class="rise">Reserve, read live</h2>
+    <p class="lede rise">Balances of the reserve on the local fork, refreshed every 10 seconds.</p>
+    <div class="statgrid rise" style="margin-top:30px">
+   <div><span class="lbl">ETH in reserve <span class="pill fork">local fork</span></span><p class="num" id="r-eth">-</p><p>fees from withdrawals</p></div>
+   <div><span class="lbl">USDG in reserve <span class="pill fork">local fork</span></span><p class="num" id="r-usdg">-</p><p>fees from withdrawals</p></div>
+   <div><span class="lbl">Buy and burn</span><p class="num" id="r-bb">-</p><p id="r-note">read from the contract</p></div>
+   <div><span class="lbl">Burns so far</span><p class="num" id="r-burns">-</p><p>calls that reached the dead address</p></div>
+   <div><span class="lbl">Token set</span><p class="num m" id="r-token">-</p><p>one-time call by the deployer</p></div>
+   <div><span class="lbl">Last read</span><p class="num m" id="r-at">-</p><p>UTC</p></div></div>
+  </div>
+</section>
+<section class="sec " id="timeline" aria-labelledby="h-timeline">
+  <div class="wrap">
+    <h2 id="h-timeline" class="rise">From fee to burn</h2>
+    <p class="lede rise">The path every withdrawal fee takes. The first stage is live on the fork and read from the reserve contract; the rest switch on at launch and are marked that way.</p>
+    <ol class="tl rise" id="tl">
+      <li class="tl-s live"><span class="tl-n mono">1</span><h3>Fee collects</h3><p class="tl-v" id="tl-eth">-</p><p class="tl-v" id="tl-usdg">-</p><span class="pill live">live on the fork</span></li>
+      <li class="tl-s"><span class="tl-n mono">2</span><h3>Token is set</h3><p class="tl-v mono" id="tl-token">-</p><span class="pill">at launch</span></li>
+      <li class="tl-s"><span class="tl-n mono">3</span><h3>Reserve buys $PFROST</h3><p class="tl-v">Swap through the paths fixed in setToken.</p><span class="pill">at launch</span></li>
+      <li class="tl-s"><span class="tl-n mono">4</span><h3>The tokens burn</h3><p class="tl-v" id="tl-burns">-</p><span class="pill">at launch</span></li>
+    </ol>
+  </div>
+</section>
+<section class="sec " id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how" class="rise">How buy and burn works</h2>
+    <p class="lede rise">Four rules, all in the contract.</p>
+    <div class="qa"><div class="rise"><h3>The token is set once</h3><p>The deployer calls setToken with the $PFROST address and the swap paths. A second call reverts with TokenAlreadySet.</p></div><div class="rise"><h3>Until then, fees wait</h3><p>buyAndBurn reverts with BuyAndBurnNotLive. Fees accumulate in the reserve, and buy and burn turns on at launch.</p></div><div class="rise"><h3>Anyone can trigger it</h3><p>After setToken, anyone may call buyAndBurn. It swaps reserve funds along a fixed path into $PFROST and sends the result to 0x...dEaD.</p></div><div class="rise"><h3>One burn per hour</h3><p>A cooldown of 1 hour separates calls. The reserve has no withdraw function, so a swap to the dead address is the only way out.</p></div></div>
+  </div>
+</section>

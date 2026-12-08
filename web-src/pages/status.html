@@ -1,0 +1,48 @@
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">Status</p>
+      <h1 id="h-top">The chain, <em class="nw">live</em></h1>
+      <p class="lede">Robinhood Chain mainnet is read live. The vault contracts run on a local fork until deploy. Each number says which one it is.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/dial-640.webp" width="640" height="640" alt="A porcelain dial with 30 ticks and an ice-blue arc" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec " id="grid" aria-labelledby="h-grid">
+  <div class="wrap">
+    <h2 id="h-grid" class="rise">Status</h2>
+    <p class="lede rise">Refreshes every 10 seconds and on each block event.</p>
+    <div class="statgrid rise" style="margin-top:30px">
+  <div><span class="lbl">Mainnet block <span class="pill live">live</span></span><p class="num" id="s-block">-</p><p id="s-interval">block interval -</p></div>
+  <div><span class="lbl">Fork block <span class="pill fork">local fork</span></span><p class="num" id="s-fork">-</p><p id="s-forked">forked from block -</p></div>
+  <div><span class="lbl">Vaults <span class="pill fork">local fork</span></span><p class="num" id="s-vaults">-</p><p>created through the factory</p></div>
+  <div><span class="lbl">Value inside <span class="pill fork">local fork</span></span><p class="num" id="s-value">-</p><p>test funds, not real</p></div>
+  <div><span class="lbl">Reserve <span class="pill fork">local fork</span></span><p class="num" id="s-reserve">-</p><p>fees waiting for launch</p></div>
+  <div><span class="lbl">Exposure sample</span><p class="num" id="s-exposure">-</p><p>age of the last sample</p></div>
+  <div><span class="lbl">Factory <span class="pill fork">local fork</span></span><p class="num m" id="s-factory">-</p><p>vault factory</p></div>
+  <div><span class="lbl">Implementation <span class="pill fork">local fork</span></span><p class="num m" id="s-impl">-</p><p>vault clone source</p></div>
+  <div><span class="lbl">SSE clients</span><p class="num" id="s-sse">-</p><p>open event streams</p></div></div>
+  <p class="mono" style="color:var(--steel);margin-top:18px" id="s-updated">Last updated: waiting</p>
+  </div>
+</section>
+
+<section class="sec " id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <h2 id="h-watch" class="rise">Vault Watch</h2>
+    <p class="lede rise">What the factory and the vaults on the local fork are doing, as a live feed. Aggregate only: event type, fork block and key counter. No addresses are listed and there is no address lookup.</p>
+    <div class="vw">
+      <div class="card-w vw-tick rise" aria-label="Live chain ticker">
+        <div class="vw-row"><span class="mono">Mainnet block <span class="pill live">live</span></span><b id="vw-block">-</b></div>
+        <div class="vw-row"><span class="mono">Gas price <span class="pill live">live</span></span><b id="vw-gas">-</b></div>
+        <div class="vw-row"><span class="mono">ETH/USD <span class="pill live">live</span></span><b id="vw-eth">-</b></div>
+        <div class="vw-row"><span class="mono">Blocks seen on this page</span><b id="vw-seen">0</b></div>
+        <div class="vw-pulse" aria-hidden="true"><i id="vw-pulse"></i></div>
+      </div>
+      <div class="card-w vw-feed rise">
+        <div class="vw-counts mono" id="vw-counts" aria-label="Events since you opened this page"><span>withdraw <b>0</b></span><span>key rotated <b>0</b></span><span>deposit <b>0</b></span><span>vault created <b>0</b></span></div>
+        <ol class="vw-list" id="vw-list" aria-live="polite"></ol>
+        <p class="fine" id="vw-note">Recent events are read from the server; new ones slide in when the stream delivers them. Counts above start at zero when you open the page.</p>
+      </div>
+    </div>
+  </div>
+</section>

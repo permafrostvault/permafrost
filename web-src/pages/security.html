@@ -1,0 +1,77 @@
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">Security and scope</p>
+      <h1 id="h-top">What is <em class="nw">frozen</em>, and what is not</h1>
+      <p class="lede">Permafrost secures one thing: who can spend from a vault. This page lists what that covers, what it does not, and how far the code has been checked.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/shield-640.webp" width="640" height="640" alt="A porcelain shield with a keyhole lit ice blue from inside" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec " id="threat" aria-labelledby="h-threat">
+  <div class="wrap">
+    <h2 id="h-threat" class="rise">Threat model</h2>
+    <p class="lede rise">The attacker we plan for owns a large quantum computer and reads every public key on chain.</p>
+    <div class="qa"><div class="rise"><h3>What does the vault protect?</h3><p>Spend authority. Funds leave only with a valid WOTS+ signature over the recipient, amount, nonce and next key hash.</p></div><div class="rise"><h3>What does my ECDSA wallet do?</h3><p>It pays gas. It has no power over the vault. Breaking it moves nothing out of the vault.</p></div><div class="rise"><h3>Who can submit a withdrawal?</h3><p>Anyone. The signature binds the recipient and the amount, so a relayer can only send the same transfer you signed.</p></div><div class="rise"><h3>What if I lose my 24 words?</h3><p>The funds are gone, unless you set a recovery address first. The recovery section below covers that trade-off.</p></div></div>
+  </div>
+</section>
+<section class="sec " id="quantum" aria-labelledby="h-quantum">
+  <div class="wrap">
+    <h2 id="h-quantum" class="rise">Quantum figures and their <span class="g">sources</span></h2>
+    <p class="lede rise">Every qubit count and every claim about Shor and Grover on the home page comes from this table. Each line quotes its source; a figure we could not cite is not on the site. Checked 2026-12-04.</p>
+    <div class="tablewrap rise"><table class="data cites"><thead><tr><th>Source</th><th>Qubits</th><th>Quote</th><th>Link</th></tr></thead><tbody>{{qd_sources}}</tbody></table></div>
+    <p class="prose rise" style="margin-top:18px">Physical and logical qubits are different units: a logical qubit is built from many physical ones by error correction. The Caltech figure is a qubit array, not a full error-corrected computer. Estimates assume particular error rates and run times; read each paper for its assumptions.</p>
+  </div>
+</section>
+<section class="sec " id="not" aria-labelledby="h-not">
+  <div class="wrap">
+    <h2 id="h-not" class="rise">What is not protected</h2>
+    <p class="lede rise">Read this list before you deposit anything.</p>
+    <div class="qa"><div class="rise"><h3>Robinhood Chain itself</h3><p>Consensus, the sequencer and the bridge run on ECDSA and are outside this project. A break there can reorder or censor transactions.</p></div><div class="rise"><h3>Your wallet's other funds</h3><p>Anything outside a vault stays as exposed as it is today.</p></div><div class="rise"><h3>The front end or the server</h3><p>A hostile page could show you a wrong recipient. Check the recipient and amount before you sign. The CLI and SDK let you sign without our site.</p></div><div class="rise"><h3>Seed theft</h3><p>Whoever gets the 24 words can sign. Keep them offline. The seed never leaves your browser or your machine.</p></div><div class="rise"><h3>Signing twice with one key</h3><p>A one-time key that signs two different messages leaks material for forgery. The software tracks the key index. Do not restore an old backup and sign again.</p></div><div class="rise"><h3>Side channels</h3><p>Malware, screen capture and timing leaks on your device can expose a seed. Hash-based signatures do not change that.</p></div><div class="rise"><h3>Unaudited code</h3><p>No external audit has been done. Deposit caps limit the damage of a bug, and they are not a guarantee.</p></div></div>
+  </div>
+</section>
+<section class="sec " id="flip" aria-labelledby="h-flip">
+  <div class="wrap">
+    <h2 id="h-flip" class="rise">Flip a byte yourself</h2>
+    <p class="lede rise">This page signs a message with a throwaway key, using the same TypeScript signer as the vault app, and checks it with the same verification rule as the contract. Then you break it. Nothing leaves your browser.</p>
+    <div class="flip card-w rise" id="flip-box" data-lazy>
+      <label class="flip-in" for="flip-msg"><span class="mono">message to sign</span><input id="flip-msg" type="text" maxlength="80" value="withdraw 1 USDG to the recipient" autocomplete="off" spellcheck="false"></label>
+      <div class="flip-act">
+        <button type="button" class="btn btn-sm btn-ink" id="flip-sign">Sign with a new throwaway key</button>
+        <button type="button" class="btn btn-sm" id="flip-sigbyte" disabled>Flip a byte in the signature</button>
+        <button type="button" class="btn btn-sm" id="flip-msgbyte" disabled>Flip a byte in the message</button>
+        <button type="button" class="btn btn-sm" id="flip-undo" disabled>Undo</button>
+      </div>
+      <p class="mono flip-hint">Or click any of the 67 cells: each is one chain element of the signature, 32 bytes.</p>
+      <div class="flip-grid" id="flip-grid" role="group" aria-label="The 67 signature elements"></div>
+      <div class="flip-res" id="flip-res" role="status" aria-live="polite"><b>Not signed yet</b><span class="mono">Press the first button.</span></div>
+      <dl class="flip-dl mono"><div><dt>key hash (public, 32 bytes)</dt><dd id="flip-pk">-</dd></div><div><dt>digest of the message</dt><dd id="flip-dg">-</dd></div><div><dt>bytes changed</dt><dd id="flip-chg">none</dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="sec " id="caps" aria-labelledby="h-caps">
+  <div class="wrap">
+    <h2 id="h-caps" class="rise">Deposit caps</h2>
+    <p class="lede rise">While the code is unaudited, each vault has a cap per asset. The caps are fixed in the factory constructor and no admin can change them.</p>
+    <p class="prose rise" id="caps-fallback" style="margin-top:20px">On the local fork the caps are 10 for ETH and WETH, 25,000 for USDG, and 100 for each of the 12 stock tokens. The live table below loads from <a href="/api/v1/contracts">/api/v1/contracts</a>.</p>
+  <div class="tablewrap rise"><table class="data" id="caps-table" hidden><thead><tr><th>Asset</th><th>Token address</th><th>Cap per vault</th></tr></thead><tbody id="caps-body"></tbody></table></div>
+  <p class="mono" id="caps-note" style="color:var(--steel)"><span class="pill fork">local fork</span></p>
+  </div>
+</section>
+<section class="sec " id="recovery" aria-labelledby="h-recovery">
+  <div class="wrap">
+    <h2 id="h-recovery" class="rise">Recovery and fee</h2>
+    <p class="lede rise">Recovery is off by default. The fee is fixed in the contract.</p>
+    <div class="cols" style="margin-top:34px"><div class="panel rise"><h3>Recovery trade-off</h3><p>You may set a recovery address with a WOTS+ signature. It is an ECDSA address. After it starts a recovery, it can take one asset balance once 30 days have passed.</p><p>Any valid WOTS+ action during those 30 days cancels the recovery. While a recovery address is set, the vault is only as safe as that ECDSA key. Leave it off unless you accept that.</p></div>
+  <div class="panel rise"><h3>Fee: 20 bps</h3><p>Each withdrawal sends 0.20 percent of the amount to the reserve contract. The recipient gets the rest. Recovery payouts carry no fee.</p><p>The reserve has no withdraw function. Its only exit is a buy and burn of $PFROST once the token is set.</p></div></div>
+  </div>
+</section>
+<section class="sec " id="audit" aria-labelledby="h-audit">
+  <div class="wrap">
+    <h2 id="h-audit" class="rise">Audit status and test evidence</h2>
+    <p class="lede rise"><span class="pill">No external audit</span> The contracts are tested, not audited. Treat them as experimental.</p>
+    <p class="prose rise" style="margin:24px 0 0">Forge result from <code>docs/test-output-forge.txt</code>: 26 tests passed, 0 failed, across 2 suites. Gas from the same run, calldata excluded: withdraw ETH 286,538 and rotate 222,282.</p>
+  <div class="tablewrap rise"><table class="data"><thead><tr><th>Test</th><th>What it shows</th></tr></thead><tbody><tr><td class="m">test_validSignatureVerifies</td><td>A correct signature verifies.</td></tr><tr><td class="m">test_digitsChecksum</td><td>Digits and checksum match the spec.</td></tr><tr><td class="m">test_everySigBitFlipFails</td><td>Flipping any single bit of the signature fails.</td></tr><tr><td class="m">test_everyMsgBitFlipFails</td><td>Flipping any single bit of the message fails.</td></tr><tr><td class="m">test_everyPkBitFlipFails</td><td>Flipping any single bit of the public key hash fails.</td></tr><tr><td class="m">test_checksumAttackFails</td><td>Raising digits to forge a signature fails.</td></tr><tr><td class="m">test_createPredictAndFrontRun</td><td>The vault address is predicted, and front-running the creation changes nothing.</td></tr><tr><td class="m">test_withdrawEthAndFee</td><td>A withdraw pays the recipient and the 20 bps fee.</td></tr><tr><td class="m">test_feeMath</td><td>Fuzzed fee math: fee is amount x 20 / 10000, rounded down.</td></tr><tr><td class="m">test_reusedKeyFails</td><td>A key that signed once cannot sign again.</td></tr><tr><td class="m">test_wrongNonceFails</td><td>A signature for another nonce is rejected.</td></tr><tr><td class="m">test_wrongChainFails</td><td>A signature for another chain id is rejected.</td></tr><tr><td class="m">test_signatureBindsRecipientAndAmount</td><td>A relayer cannot change the recipient or the amount.</td></tr><tr><td class="m">test_badNextKeyRejected</td><td>An empty next key hash is rejected.</td></tr><tr><td class="m">test_rotate</td><td>Rotation moves to the next key and keeps the address.</td></tr><tr><td class="m">test_manySequentialSpends</td><td>Many spends in a row each use a fresh key.</td></tr><tr><td class="m">test_tokenDepositWithdraw</td><td>ERC-20 deposit and withdraw.</td></tr><tr><td class="m">test_noReturnValueToken</td><td>An ERC-20 that returns nothing still works.</td></tr><tr><td class="m">test_caps</td><td>A deposit over the per-asset cap reverts.</td></tr><tr><td class="m">test_reentrancyBlocked</td><td>A reentrant token cannot drain the vault.</td></tr><tr><td class="m">test_recoveryOffByDefault</td><td>Recovery is off until the owner sets it.</td></tr><tr><td class="m">test_recoveryStartFinish</td><td>Recovery completes only after the 30 day delay.</td></tr><tr><td class="m">test_recoveryCancelledByAnyPqSignature</td><td>Any valid WOTS+ action cancels a pending recovery.</td></tr><tr><td class="m">test_reserveBuyAndBurnOffUntilTokenSet</td><td>Buy and burn reverts until the token is set.</td></tr><tr><td class="m">test_reserveRejectsPathNotEndingAtToken</td><td>A swap path that does not end at the token is rejected.</td></tr></tbody></table></div>
+  <p class="prose rise">The 26th test, <code>CrossSdkTest</code>, checks that signatures from the TypeScript SDK verify in the Solidity verifier.</p>
+  </div>
+</section>

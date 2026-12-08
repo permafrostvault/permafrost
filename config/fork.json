@@ -1,0 +1,100 @@
+{
+  "network": "local fork of Robinhood Chain mainnet (anvil)",
+  "chainId": 4663,
+  "rpc": "http://127.0.0.1:8580",
+  "deployer": "0x7560dfa4b53d2158ee03dd01d6c9b33578a50fe5",
+  "relayer": "0xe0790a8d4fda9b47566512e266161960d187b62b",
+  "PermafrostReserve": {
+    "address": "0xc4d46c0bb898b661e76fd1782ea031c2fc2bd329",
+    "tx": "0x92d5ee14f671434a1652b4c41d25f83344a24c03fda15a8faea8f4c5bf7602a3",
+    "block": 129686175,
+    "gasUsed": 1113665
+  },
+  "PermafrostFactory": {
+    "address": "0xc6c7390ffa8808bb85bd2dfe4601b89faaf70c97",
+    "tx": "0x9aec4c4c99bab186523000c78eca2f756c324c046abfda2d395310569d727ab7",
+    "block": 129686177,
+    "gasUsed": 2776345
+  },
+  "implementation": "0x3B241A8a5dA57B7DfD3ff1a0Fd471705ECA339C5",
+  "router": "0xCaf681a66D020601342297493863E78C959E5cb2",
+  "weth": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+  "caps": [
+    {
+      "symbol": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "cap": "10000000000000000000"
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "cap": "10000000000000000000"
+    },
+    {
+      "symbol": "USDG",
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "cap": "25000000000"
+    },
+    {
+      "symbol": "TSLA",
+      "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "NVDA",
+      "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "AAPL",
+      "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "GOOGL",
+      "address": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "AMZN",
+      "address": "0x12f190a9F9d7D37a250758b26824B97CE941bF54",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "META",
+      "address": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "MSFT",
+      "address": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "AMD",
+      "address": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "COIN",
+      "address": "0x6330D8C3178a418788dF01a47479c0ce7CCF450b",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "MSTR",
+      "address": "0xec262a75e413fAfD0dF80480274532C79D42da09",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "PLTR",
+      "address": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A",
+      "cap": "100000000000000000000"
+    },
+    {
+      "symbol": "SPY",
+      "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+      "cap": "100000000000000000000"
+    }
+  ],
+  "deployedAt": 1796373291
+}

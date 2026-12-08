@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDK, CLI and ABI | Permafrost</title>
+<meta name="description" content="Build on Permafrost: TypeScript SDK, the permafrost CLI, contract ABI and API endpoints.">
+<meta name="theme-color" content="#F2F4F7">
+<meta property="og:title" content="SDK, CLI and ABI | Permafrost">
+<meta property="og:description" content="Build on Permafrost: TypeScript SDK, the permafrost CLI, contract ABI and API endpoints.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://permafrostvault.xyz/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@permafrostvault">
+<meta name="twitter:image" content="https://permafrostvault.xyz/brand/og.png">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preload" href="/fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader-Italic.woff2" as="font" type="font/woff2" crossorigin>
+
+<script src="/js/flag.js?v=mxejj597"></script>
+<style>
+/* PERMAFROST v4. Layout concept: a calm porcelain studio page. One floating pill bar, a centred two-tone headline, and
+under it one big soft render: a frosted vault block whose 67 ice lines (the hash chains) grow out over a porcelain
+disc. Everything else sits on rounded white cards with thin borders and long soft shadows. Bold moment: the hero
+render's ice lines pulse outward in a loop, and the same lines appear live in the signing demo below.
+Ice blue = the light lines in the renders, live/verified states and the token pill. Nothing else is coloured. */
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/fonts/Newsreader-Italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/PlexMono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+--bg:#F2F4F7;--bg2:#E9EDF1;--card:#FBFCFD;--card2:#F6F8FA;--ink:#14181D;--ink2:#3B434C;--grey:#A3AAB3;--steel:#69717A;
+--hair:rgba(20,24,29,.08);--hair2:rgba(20,24,29,.15);
+--ice:#3D9BE0;--ice-ink:#1B6FB0;--ice-soft:#E4F1FC;--oxide:#B8401F;
+--shadow:0 1px 2px rgba(20,30,45,.04),0 30px 60px -36px rgba(20,30,45,.22);
+--r:18px;--r-sm:12px;
+--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+--ease:cubic-bezier(.23,1,.32,1);--w:1200px;--pad:clamp(16px,4vw,40px);
+/* aliases kept for inner-page components written against the old names */
+--paper:var(--bg);--paper2:var(--bg2);--frost:var(--ink);--cryo:var(--bg);--cryo2:var(--card);--cryo3:var(--bg2);
+--qubit:var(--ice-ink);--teal:var(--ice);--gold:var(--ice-ink);--gold-ink:var(--ice-ink);--deep:var(--bg2);--grad:linear-gradient(90deg,var(--ice),var(--ice-ink))}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;font:400 16px/1.55 var(--sans);background:radial-gradient(120% 70% at 50% 0%,#FAFBFC 0%,var(--bg) 60%) no-repeat,var(--bg);min-height:100dvh}
+a{color:inherit}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.04em}
+p{text-wrap:pretty}
+.gr,em.nw{color:var(--grey);font-style:normal}
+.mono{font-family:var(--mono);font-size:.84em;letter-spacing:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:50;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+/* floating pill bar */
+header.site{position:sticky;top:12px;z-index:30;padding:0 var(--pad);margin-top:12px}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px;height:58px;padding:0 9px 0 14px;background:rgba(251,252,253,.92);border:1px solid var(--hair);border-radius:16px;box-shadow:0 1px 2px rgba(20,30,45,.04),0 18px 40px -28px rgba(20,30,45,.3)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;letter-spacing:-.025em;font-size:18px;flex:none;margin-right:14px}
+.brand svg{width:28px;height:28px}
+.nav{display:flex;align-items:center;gap:2px;font-size:14.5px}
+.nav>a,.dd>summary{display:flex;align-items:center;gap:4px;height:36px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--ink2);cursor:pointer;white-space:nowrap;list-style:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:3px;opacity:.6}
+.nav>a:hover,.dd>summary:hover,.dd[open]>summary{background:var(--bg2);color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink)}
+.dd{position:relative}
+.dd-menu{position:absolute;top:44px;left:0;min-width:240px;padding:8px;background:var(--card);border:1px solid var(--hair);border-radius:14px;box-shadow:var(--shadow);display:grid;gap:2px}
+.dd-menu a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;font-size:14px;color:var(--ink)}
+.dd-menu a small{display:block;color:var(--steel);font-size:12.5px;margin-top:1px}
+.dd-menu a:hover{background:var(--bg)}
+.tok{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;background:var(--ice-soft);color:var(--ice-ink);border:1px solid rgba(61,155,224,.28);font-weight:500;font-size:14px;text-decoration:none;margin-left:6px;white-space:nowrap}
+.tok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 3px rgba(61,155,224,.18)}
+.hd-meta{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+.ca-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border-radius:10px;background:var(--bg2);font:400 12px/1 var(--mono);color:var(--steel);white-space:nowrap;min-width:0;max-width:220px}
+.ca-chip b{font:600 12.5px/1 var(--sans);color:var(--ink)}
+.ca-chip .lb-ca{overflow:hidden;text-overflow:ellipsis}
+.lb-btn{font:inherit;color:var(--ice-ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.xlink{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--ink)}
+.xlink:hover{background:var(--bg2)}
+.xlink svg{width:15px;height:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;font:500 15px/1 var(--sans);padding:0 20px;border:1px solid var(--hair2);border-radius:12px;color:var(--ink);background:var(--card);text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(20,30,45,.05);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.btn:hover{border-color:rgba(20,24,29,.3)}
+.btn:active{transform:scale(.98)}
+.btn-ink,.btn-frost,.btn-grad{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-ink:hover,.btn-frost:hover,.btn-grad:hover{background:#2A3038;border-color:#2A3038}
+.btn-sm{height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn svg{width:16px;height:16px}
+.btn .ar{font-family:var(--mono);font-size:13px}
+.navtoggle{display:none}
+/* hero v8: the chip is a real three.js object filling the first screen (canvas over its pre-rendered still); the copy sits above it.
+Desktop: .hero-pin is pinned for three scroll beats (sign, burn the key, next key frozen in). Phones/reduced motion: the still + a CSS pulse. */
+.hero{position:relative;margin-top:-82px}
+.hero-pin{position:relative;height:100svh;min-height:660px;max-height:1100px;overflow:hidden}
+.stage{position:absolute;inset:0}
+.stage .still,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .still{object-fit:cover;object-position:50% 50%;transition:opacity .5s var(--ease)}
+html.js .stage canvas{opacity:0;transition:opacity .35s linear}
+html.js .stage.live canvas{opacity:1}
+.stage.live .still,.stage.live .chip-pulse{opacity:0}
+.chip-pulse{position:absolute;left:50%;top:67%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:1.5px solid rgba(61,155,224,.5);transform:scale(.3);opacity:0;animation:cp 4.2s var(--ease) infinite;pointer-events:none}
+@keyframes cp{0%{transform:scale(.3);opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
+.hero-copy{position:relative;z-index:2;text-align:center;padding-top:clamp(104px,15svh,150px)}
+.hero h1{font-size:clamp(34px,4.7vw,68px);line-height:1.02;letter-spacing:-.058em;font-weight:500;margin:0 auto}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero .sub{font-size:clamp(15px,1.2vw,18px);color:var(--steel);margin:16px auto 0;max-width:70ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.ca-row{display:inline-flex;align-items:center;gap:10px;margin-top:14px;height:34px;padding:0 6px 0 14px;border:1px solid var(--hair);border-radius:12px;background:var(--card);font:400 12.5px/1 var(--mono);color:var(--steel);max-width:100%}
+.ca-row b{font:600 12px/1 var(--sans);color:var(--steel)}
+.ca-row .v{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-row button{height:26px;padding:0 10px;border-radius:8px;border:0;background:var(--ink);color:#fff;font:500 12px/1 var(--sans);cursor:pointer}
+.it{font-family:"Newsreader","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:1.07em;padding-right:.05em}
+.beats{position:absolute;z-index:2;padding:16px 18px 16px 16px;background:rgba(247,249,251,.9);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow);left:max(var(--pad),calc(50% - 620px));bottom:clamp(40px,8svh,84px);width:min(340px,calc(100% - var(--pad) * 2));list-style:none;margin:0;display:grid;gap:12px;text-align:left}
+.beats li{display:flex;gap:12px;align-items:baseline}
+.beats .bn{font-size:11.5px;color:var(--steel);width:14px;flex:none}
+.beats b{display:block;font-weight:500;font-size:16px;letter-spacing:-.025em}
+.beats p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--steel)}
+.beats .mono{font-family:var(--mono);font-size:.92em;color:var(--ink2)}
+.beat-bar{display:none}
+.hero-stats{padding:20px 0 0}
+.stats{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;margin:0 auto;padding:0 var(--pad);flex-wrap:wrap}
+.stat{width:208px;text-align:left;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-weight:500;font-size:27px;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--steel);margin-top:14px;line-height:1.4}
+/* desktop with motion: three beats, one visible at a time; the others wait. JS adds .pinned only when it can pin. */
+.hero.pinned .beats li{opacity:.28;transition:opacity .5s var(--ease)}
+.hero.pinned .beats li.on{opacity:1}
+.hero.pinned .beat-bar{display:block;position:absolute;z-index:2;left:max(var(--pad),calc(50% - 620px));bottom:clamp(14px,3svh,32px);width:min(330px,calc(100% - var(--pad) * 2));height:1px;background:var(--hair2)}
+.hero.pinned .beat-bar u{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ice);transform:scaleX(var(--p,0));transform-origin:0 50%;text-decoration:none}
+@media (max-width:1180px){.nav>a.opt{display:none}.ca-chip{display:none}}
+@media (max-width:980px){
+.navtoggle{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--hair2);background:var(--card);font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer}
+.nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.nav.open{display:flex}
+.nav>a.opt{display:flex}
+.dd-menu{position:static;box-shadow:none;border:0;padding:0 0 0 10px;min-width:0}
+.tok{margin:6px 0 0;justify-content:center}
+.hd-open,.xlink{display:none}
+header.site{position:sticky}
+.bar{position:relative}
+}
+@media (max-width:899px){.hero-pin{height:auto;min-height:0;max-height:none;overflow:visible;display:flex;flex-direction:column}.hero-copy{order:-1}.stage .still{-webkit-mask-image:radial-gradient(75% 85% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 85% at 50% 52%,#000 55%,transparent 100%)}.hero{margin-top:0}.stage{position:relative;inset:auto;height:min(92vw,440px);margin-top:-30px}.stage .still{object-position:50% 58%}.hero-copy{padding-top:24px}.beats{position:static;margin:6px auto 0;padding:0 var(--pad);width:auto;max-width:520px}.chip-pulse{top:66%}}
+@media (max-width:640px){.hero h1 .ln{white-space:normal}.stats{gap:8px}.stat{width:calc(33.3% - 6px);padding:12px 10px}.stat b{font-size:18px}.stat span{font-size:11px;margin-top:8px}.ca-row{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* v6: animated hairline mark (stroke-draw P, then the ice cut) + loader. The mark is fully drawn at rest; it freezes in (outline draw, fill, ice glint, ~1.2 s)
+on the loader and on logo hover. The loader is on by default and removed by js/lib/loader.js; the animation at the end
+hides it even if the script never runs. */
+.mk .f{fill:var(--c);stroke:var(--c);stroke-width:.25;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+@keyframes fz{0%{opacity:0;transform:scale(.6) translateY(-1.5px)}100%{opacity:1;transform:none}}
+@keyframes glint{0%{filter:brightness(1)}45%{filter:brightness(1.9) saturate(.5)}100%{filter:brightness(1)}}
+#ld .mk .f,.brand:hover .mk .f,.brand:focus-visible .mk .f,.mk-play .f{animation:fz .85s var(--ease) calc(var(--i)*70ms) both}
+#ld .mk .f.ice,.brand:hover .mk .f.ice,.brand:focus-visible .mk .f.ice,.mk-play .f.ice{animation:fz .85s var(--ease) calc(var(--i)*70ms) both,glint .55s ease-out calc(var(--i)*70ms + .65s) both}
+#ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);clip-path:inset(0);animation:ldfail .01s linear 2.4s forwards}
+@keyframes ldfail{to{visibility:hidden}}
+#ld.out{clip-path:inset(0 0 100% 0);transition:clip-path .42s cubic-bezier(.77,0,.18,1);pointer-events:none}
+#ld.q.out{transition-duration:.18s}
+.ld-in{display:grid;justify-items:center;gap:22px;width:min(300px,68vw)}
+.ld-in .mk{width:84px;height:84px;filter:drop-shadow(0 18px 26px rgba(20,30,45,.2))}
+/* loader = the hero key chip: frosted glass tile, the ice cut glows */
+.ld-in .mk rect{fill:#E4F1FB;stroke:rgba(255,255,255,.9)}.ld-in .mk .f.ice{filter:drop-shadow(0 0 2px rgba(61,155,224,.9))}
+.ld-line{position:relative;height:2px;width:100%;background:var(--hair2);border-radius:2px;overflow:hidden}
+.ld-line i{position:absolute;inset:0;background:var(--ice);transform:scaleX(var(--p,.05));transform-origin:0 50%;transition:transform .3s var(--ease)}
+.ld-read{height:17px;color:var(--steel);white-space:nowrap;font-size:11.5px}
+#ld.q .ld-line,#ld.q .ld-read{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#ld{display:none}}
+#snow{position:fixed;inset:0;width:100vw;height:100dvh;z-index:30;pointer-events:none}
+</style>
+<noscript><style>#ld{display:none}</style></noscript>
+<link rel="stylesheet" href="/css/site.css?v=mxejj597">
+<script type="module" src="/js/build.js?v=mxejj597"></script>
+</head>
+<body data-page="build" class="">
+<div id="ld" aria-hidden="true"><div class="ld-in"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14181D"/><polygon class="f" style="--i:0;--c:#fff" points="9,6 11.6,7.9 11.6,26 9,26" pathLength="1"/><polygon class="f" style="--i:1;--c:#D3DCE5" points="11.6,7.9 14,9.6 14,26 11.6,26" pathLength="1"/><polygon class="f" style="--i:2;--c:#fff" points="9,6 21,6 17.6,9.6 14,9.6 11.6,7.9" pathLength="1"/><polygon class="f" style="--i:3;--c:#D3DCE5" points="21,6 26,11.6 19.2,11.6 17.6,9.6" pathLength="1"/><polygon class="f ice" style="--i:4;--c:#7CC4F2" points="26,11.6 21,18.6 17.6,14.4 19.2,11.6" pathLength="1"/><polygon class="f" style="--i:5;--c:#A7B6C4" points="21,18.6 14,18.6 14,14.4 17.6,14.4" pathLength="1"/></svg><div class="ld-line"><i></i></div><div class="ld-read mono">reading the chain</div></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" id="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Permafrost home">
+      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14181D"/><polygon class="f" style="--i:0;--c:#fff" points="9,6 11.6,7.9 11.6,26 9,26" pathLength="1"/><polygon class="f" style="--i:1;--c:#D3DCE5" points="11.6,7.9 14,9.6 14,26 11.6,26" pathLength="1"/><polygon class="f" style="--i:2;--c:#fff" points="9,6 21,6 17.6,9.6 14,9.6 11.6,7.9" pathLength="1"/><polygon class="f" style="--i:3;--c:#D3DCE5" points="21,6 26,11.6 19.2,11.6 17.6,9.6" pathLength="1"/><polygon class="f ice" style="--i:4;--c:#7CC4F2" points="26,11.6 21,18.6 17.6,14.4 19.2,11.6" pathLength="1"/><polygon class="f" style="--i:5;--c:#A7B6C4" points="21,18.6 14,18.6 14,14.4 17.6,14.4" pathLength="1"/></svg>
+      <span>Permafrost</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <details class="dd"><summary>Product</summary><div class="dd-menu">
+        <a href="/vault">Vault app<small>Create, deposit, withdraw on the fork</small></a>
+        <a href="/how">How it works<small>One-time keys and hash chains</small></a>
+        <a href="/security">Security and scope<small>What is protected, what is not</small></a>
+        <a href="/status">Status<small>Chain head, fork, factory, reserve</small></a>
+      </div></details>
+      <details class="dd"><summary>Use cases</summary><div class="dd-menu">
+        <a href="/#use" data-tab="hold">Long-term holdings<small>Park ETH and USDG behind a hash key</small></a>
+        <a href="/#use" data-tab="stocks">Stock tokens<small>Any ERC-20 on Robinhood Chain</small></a>
+        <a href="/#use" data-tab="gasless">Gasless withdraw<small>Sign offline, anyone submits</small></a>
+      </div></details>
+      <details class="dd"><summary>Developers</summary><div class="dd-menu">
+        <a href="/build">SDK and CLI<small>TypeScript signer, permafrost CLI</small></a>
+        <a href="/docs">Spec and API<small>WOTS+ parameters, HTTP endpoints</small></a>
+        <a href="/abi.json">Contract ABI<small>abi.json</small></a>
+        <a href="/checksums.txt">Bundle checksums<small>SHA-256 of every script</small></a>
+      </div></details>
+      <a href="/#demo">Try it</a>
+      <a class="opt" href="/#pricing">Pricing</a>
+      <a class="opt" href="/#faq">FAQ</a>
+      <a class="tok" href="/token">$PFROST</a>
+    </nav>
+    <div class="hd-meta">
+      <div class="ca-chip" role="group" aria-label="$PFROST contract address">
+        <b>CA</b><span class="lb-ca" id="lb-ca" data-ca data-ca-short>at launch</span>
+        <button class="lb-btn" id="lb-copy" type="button" hidden>Copy</button>
+        <a class="lb-btn" id="lb-buy" href="/token" hidden>Buy on Pons</a>
+        <a class="lb-btn" id="lb-chart" href="/token" hidden>Chart</a>
+      </div>
+      <a class="xlink" href="https://x.com/permafrostvault" rel="noopener" aria-label="Permafrost on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 2.5h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 2.5h6.4l4.4 5.9 5.2-5.9Zm-1.1 16.5h1.7L7.4 4.3H5.6l11.1 14.7Z"/></svg></a>
+      <a class="btn btn-sm hd-open" href="/vault">Open vault</a>
+      <a class="btn btn-sm btn-ink" href="/#download">Download</a>
+      <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head" aria-labelledby="h-top">
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      <p class="mark">SDK, CLI and ABI</p>
+      <h1 id="h-top">Build on the <em class="nw">vault</em></h1>
+      <p class="lede">A TypeScript SDK, a command line tool and a plain HTTP API. They all use the same signing code as the browser.</p>
+    </div>
+    <div class="ph-art"><img src="/media/v4/relay-800.webp" width="800" height="600" alt="A porcelain token sliding across a glass plate, leaving a thin ice-blue trail" fetchpriority="high"></div>
+  </div>
+</section>
+<section class="sec " id="sdk" aria-labelledby="h-sdk">
+  <div class="wrap">
+    <h2 id="h-sdk" class="rise">SDK</h2>
+    <p class="lede rise"><code>sdk/src/index.ts</code> exports these. The SDK runs in the browser and in Node.</p>
+    <div class="tablewrap rise"><table class="data"><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td class="m">newSeed()</td><td>32 random bytes from the platform crypto source.</td></tr><tr><td class="m">seedToWords(seed)</td><td>Encode a seed as 24 words with a checksum.</td></tr><tr><td class="m">wordsToSeed(words)</td><td>Decode 24 words back to a seed, checksum verified.</td></tr><tr><td class="m">fingerprint(seed)</td><td>Short public fingerprint to confirm you typed the right words.</td></tr><tr><td class="m">pubSeedOf(seed, vaultIndex)</td><td>Public seed that masks the hash chains of a vault.</td></tr><tr><td class="m">deriveKey(seed, vaultIndex, k)</td><td>Derive one-time key k of a vault.</td></tr><tr><td class="m">keyInfo(seed, vaultIndex, k)</td><td>Public key, public key hash and public seed of key k.</td></tr><tr><td class="m">digits(msgHash)</td><td>Split a digest into 64 digits plus the 3 checksum digits.</td></tr><tr><td class="m">chain(x, i, from, to, pubSeed)</td><td>Apply hash chain steps from one position to another.</td></tr><tr><td class="m">sign(msgHash, key, onChain)</td><td>Produce the 67 signature elements, with a progress callback.</td></tr><tr><td class="m">verify(msgHash, sig, pubSeed, pkHash)</td><td>Check a signature against a public key hash.</td></tr><tr><td class="m">pkHashFromSig(msgHash, sig, pubSeed)</td><td>Compute the public key hash a signature implies.</td></tr><tr><td class="m">predictVault(factory, impl, pkHash)</td><td>CREATE2 address of a vault before it exists.</td></tr><tr><td class="m">domainSeparator(chainId, vault)</td><td>Domain separator that binds chain and vault.</td></tr><tr><td class="m">withdrawDigest(chainId, vault, req)</td><td>Digest of a withdraw: asset, recipient, amount, nonce, next key hash.</td></tr><tr><td class="m">rotateDigest(chainId, vault, nonce, next)</td><td>Digest of a rotate action.</td></tr><tr><td class="m">setRecoveryDigest(...) and cancelRecoveryDigest(...)</td><td>Digests for the optional recovery actions.</td></tr><tr><td class="m">signAction(seed, vaultIndex, nonce, digestFor, onChain)</td><td>Pick the key for this nonce, derive the next, and sign the digest.</td></tr><tr><td class="m">feeOf(amount)</td><td>The 20 bps fee for an amount, rounded down.</td></tr><tr><td class="m">encryptSeed(seed, password, fingerprint) and decryptSeed(file, password)</td><td>AES-GCM backup file with a PBKDF2 key, 600,000 iterations.</td></tr><tr><td class="m">WORDLIST, CHAIN_ID, FEE_BPS, ETH</td><td>Constants: the word list, 4663, 20 and the zero address for ETH.</td></tr></tbody></table></div>
+  <pre class="term">import { newSeed, seedToWords, signAction, withdrawDigest } from "permafrost-vault";
+
+const seed = newSeed();
+const words = seedToWords(seed);
+const s = signAction(seed, 0, nonce, (next) =&gt;
+  withdrawDigest(4663, vault, { asset, to, amount, nonce, nextPkHash: next }));</pre>
+  <p class="mono" style="color:var(--steel);margin-top:12px">Not published to npm. The package name is set in package.json only.</p>
+  </div>
+</section>
+<section class="sec " id="try" aria-labelledby="h-try">
+  <div class="wrap">
+    <h2 id="h-try" class="rise">Try the API</h2>
+    <p class="lede rise">Read-only GET requests against this server. Pick an endpoint and run it; the response below is live, not a recording.</p>
+    <div class="tryapi card-w rise" id="tryapi">
+      <div class="try-bar">
+        <label class="mono" for="try-ep">GET</label>
+        <select id="try-ep" aria-label="Endpoint">
+          <option value="/api/v1/gas">/api/v1/gas (mainnet gas price, ETH/USD)</option>
+          <option value="/api/v1/status">/api/v1/status (chain head, fork, vaults, reserve)</option>
+          <option value="/api/v1/contracts">/api/v1/contracts (factory, caps)</option>
+          <option value="/api/v1/tokens">/api/v1/tokens (verified stock tokens)</option>
+          <option value="/api/v1/fork-run">/api/v1/fork-run (the recorded fork run)</option>
+          <option value="/api/v1/exposure">/api/v1/exposure (public-key exposure sample)</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ink" id="try-run">Run</button>
+        <button type="button" class="btn btn-sm" id="try-copy">Copy as curl</button>
+      </div>
+      <pre class="term try-out" id="try-out" tabindex="0">Press Run.</pre>
+      <p class="mono try-meta" id="try-meta" aria-live="polite">no request yet</p>
+    </div>
+  </div>
+</section>
+<section class="sec " id="cli" aria-labelledby="h-cli">
+  <div class="wrap">
+    <h2 id="h-cli" class="rise">CLI</h2>
+    <p class="lede rise">The <code>permafrost</code> command talks to a local fork only. It refuses any other RPC.</p>
+    <h3 class="mono rise" style="font-weight:400;color:var(--steel);margin:26px 0 10px;font-size:13px;letter-spacing:0">node sdk/bin/permafrost.mjs --help</h3><pre class="term">permafrost - post-quantum vault CLI (local fork only, never mainnet)
+
+  permafrost new                                   make a seed: 24 words, fingerprint, vault address
+  permafrost address  --words "..."                vault address for these words
+  permafrost create   --words "..."                deploy the vault on the fork
+  permafrost status   --vault 0x..                 nonce, pkHash, balances
+  permafrost withdraw --words "..." --vault 0x.. --asset eth|0x.. --to 0x.. --amount 0.1
+  permafrost rotate   --words "..." --vault 0x..   move to the next one-time key without spending
+
+Words: --words "w1 ... w24", or --words-file path, or env PERMAFROST_WORDS.
+Options: --rpc http://127.0.0.1:8580 (only localhost/127.0.0.1 accepted), --index N (vault index, default 0), --help
+Each one-time key signs once. Write the 24 words on paper; they are the only way back in.</pre>
+  <h3 class="mono rise" style="font-weight:400;color:var(--steel);margin:26px 0 10px;font-size:13px;letter-spacing:0">Run on the local fork, from docs/CLI-RUN.md. Throwaway seed.</h3><pre class="term">$ permafrost address --words-file words.txt
+fingerprint:   0x868ccd8f
+vault address: 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+
+$ permafrost create --words-file words.txt
+created vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+tx 0x81cdb466f000739819f9feb199d1dfb855650602789cd240bc127a1bbcaec45b  gas 241664
+first pkHash 0x11d5723dbf8e0799c0afc0b24ba4bfb906ddaf135a507f39eb0abe0a82c8bf78
+
+# deposit 0.1 ETH (plain transfer from the fork relayer)
+  {"jsonrpc":"2.0","id":1,"result":"0xe62b3069b6e894cbfa5c0606bd7def7d84ae3cd02f241b26ee31ac7e8695c68c"}
+
+$ permafrost status --vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+vault:   0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11
+nonce:   0  (one-time keys used)
+pkHash:  0x11d5723dbf8e0799c0afc0b24ba4bfb906ddaf135a507f39eb0abe0a82c8bf78
+ETH:     0.1
+
+$ permafrost withdraw --words-file words.txt --vault 0xF522F35dd6C0674654cDC96Af05cD64dF6cd7C11 --asset eth --to 0x000000000000000000000000000000000000bEEF --amount 0.05
+withdrew 0.05 (fee 0.0001, recipient gets 0.0499) to 0x000000000000000000000000000000000000bEEF
+key 0 used and burned; next pkHash 0x7b4239a2c0c237a0e3728825a8c65b97a7c01a32cb78bdb06953a982dcb84c42</pre>
+  </div>
+</section>
+<section class="sec " id="relay" aria-labelledby="h-relay">
+  <div class="wrap">
+    <h2 id="h-relay" class="rise">Relaying</h2>
+    <p class="lede rise">Anyone may submit a signed action. The signature binds recipient and amount, so a relayer cannot change them.</p>
+    <div class="cols" style="margin-top:30px"><div><p class="prose rise">On the local fork, <code>POST /api/v1/relay</code> sends your calldata through the fork relayer. It accepts <code>createVault</code> on the factory and <code>withdraw</code>, <code>rotate</code>, <code>setRecovery</code> and <code>cancelRecovery</code> on a vault. Everything else is refused.</p><pre class="term">curl -s -X POST http://127.0.0.1:5380/api/v1/relay \
+  -H 'content-type: application/json' \
+  -d '{"to":"0xB5df2f28e7A00b64C4626DAf0667A2DB95878a4c","data":"0x&lt;withdraw calldata&gt;"}'</pre></div>
+  <div><p class="mono" style="color:var(--steel);margin:0 0 10px">Response shape. Values are from the fork run withdraw.</p><pre class="term">{
+  "ok": true,
+  "data": {
+    "network": "local fork",
+    "fn": "withdraw",
+    "tx": "0xefae18cf487c833b7f3142bd40c556fca6dd9872ffbb6449a84f8f611608e0ee",
+    "block": 129686183,
+    "gasUsed": 268414,
+    "relayer": "0xe0790a8d4fda9b47566512e266161960d187b62b"
+  }
+}</pre></div></div>
+  </div>
+</section>
+<section class="sec " id="api" aria-labelledby="h-api">
+  <div class="wrap">
+    <h2 id="h-api" class="rise">ABI and API</h2>
+    <p class="lede rise">The contract ABI is at <a href="/abi.json">/abi.json</a>. The full API reference with example responses is in <a href="/docs#api">the docs</a>.</p>
+    <div class="tablewrap rise"><table class="data"><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td class="m">GET</td><td class="m">/api/v1/status</td><td>Chain head, fork head, factory, vault count, reserve, exposure age.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/vaults/:address</td><td>Nonce, pkHash, balances and events of one vault. Unknown address: created false.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/exposure</td><td>Exposure sample with method and per-token totals.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/fork-run</td><td>The recorded fork run: create, deposits, withdraw, rotate.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/contracts</td><td>Factory, reserve, implementation, router and caps.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/gas</td><td>Live mainnet gas price, ETH/USD feed and the L1 data gas for a withdraw-sized calldata.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/tokens</td><td>Verified token list with decimals.</td></tr><tr><td class="m">GET</td><td class="m">/api/v1/events</td><td>Server-sent events: block and vault events.</td></tr><tr><td class="m">POST</td><td class="m">/api/v1/relay</td><td>Submit a signed vault call from the fork relayer.</td></tr><tr><td class="m">POST</td><td class="m">/api/v1/fork/faucet</td><td>Fork-only ETH and USDG for a test address.</td></tr></tbody></table></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="Permafrost home"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14181D"/><polygon class="f" style="--i:0;--c:#fff" points="9,6 11.6,7.9 11.6,26 9,26" pathLength="1"/><polygon class="f" style="--i:1;--c:#D3DCE5" points="11.6,7.9 14,9.6 14,26 11.6,26" pathLength="1"/><polygon class="f" style="--i:2;--c:#fff" points="9,6 21,6 17.6,9.6 14,9.6 11.6,7.9" pathLength="1"/><polygon class="f" style="--i:3;--c:#D3DCE5" points="21,6 26,11.6 19.2,11.6 17.6,9.6" pathLength="1"/><polygon class="f ice" style="--i:4;--c:#7CC4F2" points="26,11.6 21,18.6 17.6,14.4 19.2,11.6" pathLength="1"/><polygon class="f" style="--i:5;--c:#A7B6C4" points="21,18.6 14,18.6 14,14.4 17.6,14.4" pathLength="1"/></svg><span>Permafrost</span></a>
+        <p>A vault on Robinhood Chain whose spend key is a WOTS+ hash-based signature. The chain itself still runs on ECDSA, and the contracts are unaudited and capped. Running on a local fork until mainnet deploy.</p>
+      </div>
+      <nav aria-label="Product"><h3>Product</h3><ul><li><a href="/vault">Open a vault</a></li><li><a href="/#download">Download</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#costs">Costs</a></li></ul></nav>
+      <nav aria-label="Learn"><h3>Learn</h3><ul><li><a href="/how">How it works</a></li><li><a href="/security">Security and scope</a></li><li><a href="/status">Status</a></li><li><a href="/#faq">FAQ</a></li></ul></nav>
+      <nav aria-label="Developers"><h3>Developers</h3><ul><li><a href="/build">SDK and CLI</a></li><li><a href="/docs">Spec and API</a></li><li><a href="/abi.json">Contract ABI</a></li><li><a href="/checksums.txt">Checksums</a></li></ul></nav>
+      <nav aria-label="Token"><h3>Token</h3><ul><li><a href="/token">$PFROST and the reserve</a></li><li><a href="/LARP-AUDIT.md">Claim audit</a></li><li><a href="https://x.com/permafrostvault" rel="noopener">X @permafrostvault</a></li></ul></nav>
+    </div>
+    <div class="foot-base"><span>permafrostvault.xyz</span><span>Robinhood Chain 4663, times in UTC</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

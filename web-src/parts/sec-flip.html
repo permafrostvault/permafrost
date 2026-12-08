@@ -1,0 +1,19 @@
+<section class="sec " id="flip" aria-labelledby="h-flip">
+  <div class="wrap">
+    <h2 id="h-flip" class="rise">Flip a byte yourself</h2>
+    <p class="lede rise">This page signs a message with a throwaway key, using the same TypeScript signer as the vault app, and checks it with the same verification rule as the contract. Then you break it. Nothing leaves your browser.</p>
+    <div class="flip card-w rise" id="flip-box" data-lazy>
+      <label class="flip-in" for="flip-msg"><span class="mono">message to sign</span><input id="flip-msg" type="text" maxlength="80" value="withdraw 1 USDG to the recipient" autocomplete="off" spellcheck="false"></label>
+      <div class="flip-act">
+        <button type="button" class="btn btn-sm btn-ink" id="flip-sign">Sign with a new throwaway key</button>
+        <button type="button" class="btn btn-sm" id="flip-sigbyte" disabled>Flip a byte in the signature</button>
+        <button type="button" class="btn btn-sm" id="flip-msgbyte" disabled>Flip a byte in the message</button>
+        <button type="button" class="btn btn-sm" id="flip-undo" disabled>Undo</button>
+      </div>
+      <p class="mono flip-hint">Or click any of the 67 cells: each is one chain element of the signature, 32 bytes.</p>
+      <div class="flip-grid" id="flip-grid" role="group" aria-label="The 67 signature elements"></div>
+      <div class="flip-res" id="flip-res" role="status" aria-live="polite"><b>Not signed yet</b><span class="mono">Press the first button.</span></div>
+      <dl class="flip-dl mono"><div><dt>key hash (public, 32 bytes)</dt><dd id="flip-pk">-</dd></div><div><dt>digest of the message</dt><dd id="flip-dg">-</dd></div><div><dt>bytes changed</dt><dd id="flip-chg">none</dd></div></dl>
+    </div>
+  </div>
+</section>

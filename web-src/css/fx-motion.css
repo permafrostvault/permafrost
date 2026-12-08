@@ -1,0 +1,51 @@
+/* v8 motion system. Easing family: expo-out style cubic-bezier(.23,1,.32,1) (--ease). Durations .6-1.1 s, stagger .03-.09 s. Everything under
+   html.js, which flag.js only sets when prefers-reduced-motion is off, so reduced motion sees plain readable pages. */
+/* headlines: word masks that slide up. Failsafe: if the script never marks a heading, it shows after 1.8 s. */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .07em .2em;margin:-.1em -.07em -.2em}
+.wi{display:inline-block}
+.js main h1:not(.sp),.js main h2:not(.sp){visibility:hidden;animation:rvfs 0s 1.8s forwards}
+@keyframes rvfs{to{visibility:visible}}
+.js .split .wi{transform:translate3d(0,112%,0);transition:transform .95s var(--ease) var(--d,0s)}
+.js .split.in .wi{transform:none}
+/* the one italic serif word gets a frost shimmer: an ice-white band crosses it, then rests */
+.it .wi,.it{--sh:linear-gradient(105deg,currentColor 38%,#8ec9f4 48%,#fff 52%,#8ec9f4 56%,currentColor 66%)}
+.js .it .wi{background:var(--sh) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 7s var(--ease) 1.6s infinite}
+@keyframes shim{0%{background-position:120% 0}22%,100%{background-position:-60% 0}}
+/* hairlines draw in */
+.js .sec-head,.js .page-head .ph-copy{position:relative}
+.js .sec-head::before{content:"";position:absolute;left:0;right:0;top:-22px;height:1px;background:var(--hair2);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--ease)}
+.js .sec-head.in::before{transform:scaleX(1)}
+/* numbers never jump width */
+[data-count],.stat b,.num,.mono,dd,td.n,.fm-nums dd{font-variant-numeric:tabular-nums}
+/* buttons: press 0.97 and a frost sweep on hover only (never moving, never magnetic) */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 36%,rgba(150,205,250,.42) 50%,transparent 64%);transform:translateX(-130%);pointer-events:none}
+@media (hover:hover){.btn:hover::after{transform:translateX(130%);transition:transform .75s var(--ease)}}
+/* ice-dot cursor, desktop pointers only */
+#cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;will-change:transform}
+#cur::before{content:"";display:block;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ice);opacity:0;transform:scale(.4);transition:transform .35s var(--ease),opacity .3s}
+#cur.on::before{opacity:.9;transform:none}
+#cur.big::before{transform:scale(3.4);opacity:.22}
+/* cross-document frost wipe between pages (View Transitions API; browsers without it keep the 190 ms frost fade from fx.js) */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .2s var(--ease) both}
+::view-transition-new(root){animation:vt-in .42s var(--ease) both}
+@keyframes vt-out{to{opacity:.35;filter:blur(5px)}}
+@keyframes vt-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+}
+/* pinned how-it-works story (home): one step lit at a time, the signature card follows */
+.how.story .steps>li{transition:opacity .5s var(--ease)}
+.how.story .steps>li:not(.cur){opacity:.3}
+.how.story .sigcard dl>div{transition:opacity .45s var(--ease),background .45s var(--ease)}
+.how.story .sigcard dl>div:not(.lit){opacity:.32}
+.how.story .sigcard dl>div.lit{background:linear-gradient(90deg,rgba(61,155,224,.1),transparent)}
+.story-bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hair2)}
+.story-bar u{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ice);transform:scaleX(var(--sp,0));transform-origin:0 50%;text-decoration:none}
+/* token timeline as a horizontal strip (desktop): the pinned row slides sideways */
+.tl.hstrip{display:flex;width:max-content;gap:16px;padding-right:var(--pad)}
+.tl.hstrip .tl-s{width:min(430px,72vw);flex:none}
+.tl.hstrip::before,.tl.hstrip::after{left:0;right:0}
+.hstrip-wrap{overflow:hidden;padding-bottom:30px}
+.how.story{position:relative;padding-bottom:6px}

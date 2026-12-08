@@ -1,0 +1,8 @@
+{"faceted":"16px 3/5  distinct 3/5  porcelain 4/5  pfp 3/5\nbowl facets blur into grey at 16px, hole reads as black blob",
+"faceted2":"PICK  16px 5/5  distinct 5/5  porcelain 5/5  pfp 5/5\nP reads instantly at 16px, one lit ice facet = the next one-time key, 2-tone stem gives the ice-block depth, works mono",
+"faceted3":"16px 4/5  distinct 4/5  porcelain 4/5  pfp 4/5\nrhombus is lost below 24px, bowl looks like a flag",
+"hexcell":"16px 3/5  distinct 4/5  porcelain 4/5  pfp 3/5\nreads as a cube on a stick, not a P",
+"ring":"16px 2/5  distinct 4/5  porcelain 3/5  pfp 4/5\n67 ticks merge into a grey ring under 24px; kept as loader motif only",
+"keybit":"16px 2/5  distinct 3/5  porcelain 3/5  pfp 2/5\nteeth clump, reads as a generic key icon",
+"crystal":"16px 3/5  distinct 2/5  porcelain 3/5  pfp 3/5\nsnowflake clip-art, BRIEF.md bans it",
+"v4a":"16px 4/5  distinct 2/5  porcelain 5/5  pfp 3/5\nclean but plain: a P and a dot"}

@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 10000
+evm_version = "cancun"
+remappings = ["forge-std/=lib/forge-std/src/"]
+ffi = true
+fs_permissions = [{ access = "read", path = "../sdk" }, { access = "read", path = "../config" }]
+gas_limit = "18446744073709551615"
+
+[fuzz]
+runs = 64
+
+[lint]
+lint_on_build = false
